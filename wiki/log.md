@@ -61,3 +61,8 @@ Ver [[pipeline-de-datos]].
 ## [2026-11-27] decision | Filtro de fecha compacto (<select> nativo)
 - Se reemplazan las filas de chips del filtro «Fecha» por un `<select>` nativo accesible (`#filter-date`) con opción inicial «Todas las fechas» y opciones cronológicas con año cuando hay varios años.
 - Conserva la combinación con los chips de «Departamento», mantiene el foco con teclado sin re-renderizar el `<select>` y evita desbordes en móvil para dar protagonismo inmediato a las tarjetas.
+
+## [2026-11-27] decision | Eventos en filas de calendario
+- La cuadrícula de tarjetas se reemplaza por una lista en filas (`EventCard` + `#event-list`). Motivo: con notas largas y fuentes como «Instagram (@cuenta)», el pie horizontal comprimía el precio a ~60 px, el enlace se salía de la tarjeta y las alturas no coincidían.
+- Fila: fecha | nombre, lugar y organizador | valor + nota (2 líneas en escritorio con texto completo en `title`; completa en móvil) | sello + enlace. Se descartaron «pie apilado» y «ficha con subgrid».
+- Detalle en [[sistema-visual-altimetria]].

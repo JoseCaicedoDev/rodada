@@ -1,6 +1,6 @@
 ---
 tipo: "concepto"
-actualizado: "2026-11-27"
+actualizado: 2026-11-27
 ---
 
 # Sistema visual «Altimetría»
@@ -33,5 +33,5 @@ Contraste sobre `ink` (aprox.): bone 17:1, fog 10:1, mute 6.6:1, lime 16:1. Sobr
 - Perfil de temporada: SVG con cimas en las fechas con eventos.
 - Resumen en 4 cifras (`dl`).
 - Chips de filtro (pastilla para departamento, rectangulares monoespaciados para fecha).
-- Tarjeta de evento: fecha, sello «Verificado», nombre, lugar, organizador, valor, fuente.
+- Evento en fila de calendario (lista, no cuadrícula): fecha grande (día, número, mes y año) | nombre + lugar + organizador | valor + nota (recortada a 2 líneas en escritorio, completa en móvil) | sello «Verificado» + enlace a la fuente con nombre corto (sin el paréntesis). En móvil la fecha queda a la izquierda y el resto se apila.
 - Bloque lima de llamado a organizadores.
