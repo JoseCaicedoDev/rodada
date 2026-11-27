@@ -40,3 +40,6 @@ Ver [[pipeline-de-datos]].
 
 ## [2026-11-27] decision | Ocultar llamado a organizadores
 - Se retira de la landing la sección `cta-organizadores` y los enlaces «Organizadores» / «Publicar evento» del encabezado. Publicar eventos de terceros queda para el futuro; el parcial `src/partials/cta-organizadores.html` se conserva para reactivarlo.
+
+## [2026-11-27] ingest | Datos de eventos (automático)
++7 nuevos · ~0 modificados · −0 retirados · total 7. Autor: Jose Caicedo. Commit 6449279.
