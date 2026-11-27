@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T12:57:41-05:00",
+  "generado": "2026-11-27T16:05:22-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -228,6 +228,21 @@
       "fuenteUrl": "https://titanracemtb.com/"
     },
     {
+      "id": "rodada-cross-lago-de-tota-2027",
+      "fecha": "2027-01-31",
+      "nombre": "Rodada Cross Lago de Tota 2027",
+      "municipio": "Sogamoso",
+      "departamento": "Boyacá",
+      "organizador": "Cross Tienda Ciclística",
+      "instagram": "@crosstiendaciclistica",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Recreativa, Ruta o MTB · Reprogramada del 28 feb al 31 ene 2027; apertura de inscripciones anunciada para el 1 dic 2026.",
+      "estado": "verificada",
+      "fuente": "Instagram (@crosstiendaciclistica)",
+      "fuenteUrl": "https://www.instagram.com/crosstiendaciclistica/p/DgJCliSBq7o/"
+    },
+    {
       "id": "copa-nacional-mtb-xco-1-pereira-2027",
       "fecha": "2027-02-04",
       "nombre": "I Válida Copa Nacional MTB XCO 2027",
@@ -301,21 +316,6 @@
       "estado": "verificada",
       "fuente": "Transcordilleras",
       "fuenteUrl": "https://transcordilleras.cc/8stages/"
-    },
-    {
-      "id": "rodada-cross-lago-de-tota-2027",
-      "fecha": "2027-02-28",
-      "nombre": "Rodada Cross Lago de Tota 2027",
-      "municipio": "Sogamoso",
-      "departamento": "Boyacá",
-      "organizador": "Cross Tienda Ciclística",
-      "instagram": "@crosstiendaciclistica",
-      "valor": "Valor no publicado",
-      "precioCop": null,
-      "nota": "Recreativa, Ruta o MTB.",
-      "estado": "verificada",
-      "fuente": "Konvoka",
-      "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/rodada-cross-lago-de-tota-sogamoso-2027"
     },
     {
       "id": "reto-los-llanos-2027",
@@ -443,14 +443,14 @@
       "nombre": "Travesía Bogotá Coveñas 2027",
       "municipio": "Bogotá – Coveñas",
       "departamento": "Bogotá D.C.",
-      "organizador": "Organizador no publicado",
-      "instagram": "",
+      "organizador": "Cycling Tours Colombia × Petter Tours",
+      "instagram": "@cyclingtoursc",
       "valor": "Valor no publicado",
       "precioCop": null,
-      "nota": "820 km (6 días), salida desde Bogotá · Recreativa.",
+      "nota": "820 km, salida desde Bogotá · Recreativa · Carrusel anuncia 5–12 jun 2027 (post previo cita 6 días; desglose de etapas por confirmar).",
       "estado": "verificada",
-      "fuente": "Konvoka",
-      "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/travesia-bogota-covenas-bogota-2027"
+      "fuente": "Instagram (@cyclingtoursc)",
+      "fuenteUrl": "https://www.instagram.com/cyclingtoursc/p/DfDyFQcFj0l/?img_index=5"
     },
     {
       "id": "santander-xtreme-xcm-2027",
