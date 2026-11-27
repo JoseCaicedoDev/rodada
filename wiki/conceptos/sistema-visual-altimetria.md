@@ -25,8 +25,9 @@ Lenguaje de ciclismo de montaña: curvas de nivel, perfil de altimetría, datos 
 Contraste sobre `ink` (aprox.): bone 17:1, fog 10:1, mute 6.6:1, lime 16:1. Sobre `lime`, el texto va en `ink`. Ver [[accesibilidad]].
 
 ## Tipografía
-- **Space Grotesk** (400/500/700): titulares y cuerpo.
+- **Space Grotesk** (variable 300–700): titulares y cuerpo.
 - **JetBrains Mono** (500/700): fechas, etiquetas, datos.
+- Ambas **autoalojadas** (paquetes `@fontsource`, solo subconjuntos latin) desde 2026-11-27; ya no se cargan de Google Fonts. Motivo de rendimiento en [[seo-y-open-graph]].
 
 ## Piezas
 - Hero con titular grande y tarjeta «Próxima salida» con cuenta regresiva.

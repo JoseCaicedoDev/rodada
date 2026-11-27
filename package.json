@@ -7,13 +7,17 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/verificar-seo.mjs",
     "prebuild": "node scripts/validar-datos.mjs",
     "preview": "vite preview",
     "validar": "node scripts/validar-datos.mjs",
     "lint:wiki": "node scripts/lint-wiki.mjs",
-    "sincronizar": "node scripts/sincronizar-biker.mjs"
+    "sincronizar": "node scripts/sincronizar-biker.mjs",
+    "seo": "node scripts/verificar-seo.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",

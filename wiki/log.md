@@ -72,3 +72,12 @@ Ver [[pipeline-de-datos]].
 - 30 notas reordenadas en `data/eventos.json` y en `data/biker-overrides.json` (para que la sincronización no las revierta). Solo se reordenó lo que ya decía cada nota; la modalidad se agregó solo cuando sale del nombre del evento.
 - Contrato: descripción de `nota` en `data/eventos.schema.json`, [[modelo-de-datos]] y [[pipeline-de-datos]].
 - UI: el enlace a la fuente ahora parte en dos líneas en vez de desbordar la columna (p. ej. «Aventureros Colombia»).
+
+## [2026-11-27] decision | Auditoría y mejoras de SEO técnico
+- Diagnóstico: el sitio es SSG con contenido prerenderizado, así que Googlebot ya ve los eventos sin ejecutar JS. Los problemas eran otros.
+- Fuentes autoalojadas (`@fontsource`, solo latin/latin-ext) en lugar de la hoja de Google Fonts, que bloqueaba el render; `preload` de Space Grotesk mediante un segundo plugin de Vite (`rodadaPrecargaFuente`). CSS final ~18 KB.
+- `sitemap.xml`: `lastmod` = `generado` de los datos (antes, la fecha del build diario); sin `changefreq`.
+- JSON-LD: nodos `Organization` y `WebPage` (`dateModified`, `ItemList` de eventos); cada `SportsEvent` gana `description` (= `nota`), `image` y `url` de Instagram del organizador. Se quitó `offers.availability: InStock` porque ninguna fuente lo confirma.
+- Título nuevo: «Calendario de carreras MTB y gravel en Colombia | Rodada»; descripción ajustada a 149 caracteres.
+- Nuevo `scripts/verificar-seo.mjs` (`npm run seo`, corre en `postbuild`): si falla, el workflow no publica.
+- Hallazgo de plataforma: en GitHub Pages de proyecto el `robots.txt` no tiene efecto; el sitemap hay que enviarlo en Search Console (pendiente, JC). Detalle en [[seo-y-open-graph]].

@@ -61,17 +61,25 @@ const RENDERS = {
   'filtros-fecha': eventos => DateFilters(eventos, ESTADO_INICIAL),
   'perfil': eventos => SeasonProfile(eventos),
   'aviso-vacio': eventos => `<p id="empty"${eventos.length ? ' hidden' : ''} class="rounded-2xl border border-dashed border-line p-12 text-center text-fog">No hay eventos con esa combinación. Prueba otro filtro o vuelve pronto: el calendario se actualiza a diario.</p>`,
-  'json-ld': eventos => `<script type="application/ld+json">${jsonLd(eventos, site)}</script>`
+  'json-ld': (eventos, { generado }) => `<script type="application/ld+json">${jsonLd(eventos, site, generado)}</script>`
 };
 
-function sitemap() {
-  const hoy = new Date().toISOString().slice(0, 10);
+/**
+ * lastmod = cuándo cambiaron los datos (`generado`), no la fecha del build: el cron
+ * recompila a diario y un lastmod que siempre dice "hoy" hace que Google lo ignore.
+ * Sin changefreq/priority: Google no los usa.
+ */
+function sitemap(generado) {
+  const lastmod = generado ? new Date(generado).toISOString() : new Date().toISOString();
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${site.siteUrl}</loc><lastmod>${hoy}</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>${site.siteUrl}</loc><lastmod>${lastmod}</lastmod></url>
 </urlset>
 `;
 }
+
+/** Fuente principal que se precarga (subconjunto latin de Space Grotesk, autoalojada). */
+const FUENTE_PRECARGA = /space-grotesk-latin-wght-normal-[\w-]+\.woff2$/;
 
 export default function rodadaHtml() {
   return {
@@ -93,7 +101,7 @@ export default function rodadaHtml() {
 
         salida = salida.replace(/<!--\s*@render\s+([\w-]+)\s*-->/g, (_, nombre) => {
           if (!RENDERS[nombre]) throw new Error(`@render desconocido: ${nombre}`);
-          return String(RENDERS[nombre](eventos));
+          return String(RENDERS[nombre](eventos, datos));
         });
 
         return salida;
@@ -110,8 +118,35 @@ export default function rodadaHtml() {
     },
 
     generateBundle() {
+      // Ojo: en un sitio de proyecto (usuario.github.io/rodada/) los buscadores solo leen
+      // /robots.txt en la raíz del dominio, así que este archivo no tiene efecto hasta que
+      // haya dominio propio. El sitemap se envía a mano en Search Console.
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}sitemap.xml\n` });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(leerDatos().generado) });
+    }
+  };
+}
+
+/**
+ * Segundo plugin (order: 'post'): ya con el bundle armado, inserta
+ * <link rel="preload"> de la fuente del titular, que es el elemento LCP.
+ * Así el navegador la pide en paralelo al CSS en vez de descubrirla después.
+ */
+export function rodadaPrecargaFuente() {
+  return {
+    name: 'rodada-precarga-fuente',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const archivo = Object.keys(bundle ?? {}).find(f => FUENTE_PRECARGA.test(f));
+        if (!archivo) throw new Error('rodada-precarga-fuente: no se encontró la fuente a precargar');
+        return [{
+          tag: 'link',
+          attrs: { rel: 'preload', href: site.base + archivo, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head'
+        }];
+      }
     }
   };
 }

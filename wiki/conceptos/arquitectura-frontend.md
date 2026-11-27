@@ -9,7 +9,7 @@ actualizado: "2026-11-27"
 HTML semántico · accesibilidad · SEO · Open Graph · HTML y JS separados · componentes fáciles de administrar · Tailwind CSS · GitHub Pages.
 
 ## Decisión
-**Vite 8 + Tailwind CSS 4, sin framework JS**, con un plugin propio (`plugins/rodada-html.js`) que ensambla y **prerenderiza** el HTML en el build.
+**Vite 8 + Tailwind CSS 4, sin framework JS**, con un plugin propio (`plugins/rodada-html.js`) que ensambla y **prerenderiza** el HTML en el build. El mismo archivo exporta `rodadaPrecargaFuente()`, un segundo plugin (`order: 'post'`) que agrega el `preload` de la fuente con su nombre con hash. Después del build, `scripts/verificar-seo.mjs` revisa el HTML final ([[seo-y-open-graph]]).
 
 Por qué: un sitio de contenido no necesita React/Vue; con prerender el HTML llega completo a buscadores y redes (bueno para [[seo-y-open-graph]]), funciona sin JS y pesa poco (≈4 KB CSS + 3 KB JS comprimidos). Vite da servidor de desarrollo, empaquetado con hash y `base` para Pages.
 

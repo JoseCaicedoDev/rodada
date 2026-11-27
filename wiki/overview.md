@@ -31,6 +31,7 @@ Un **centralizador** de carreras de MTB, gravel y travesías en Colombia: reúne
 | Ubicación | «Guavio» es provincia, no municipio (Gravel en el Guavio 2026); Travesía Boyacá y sus Campos 2027 tiene municipio «Por anunciar» | Confirmar municipio de salida |
 | Historial inicial | Fila 8 de [[tabla-eventos-2026-11-27]] («Pedaleando por un Sueño 2027», Mosquera, $190.000 COP, Konvoka) y el usuario `@equipo_bendito_bicioo` ya quedaron completados y verificados | Resuelto |
 | Disciplina | El esquema actual no incluye campo `disciplina` separado (MTB / gravel / travesía) | Evaluar si se agrega a futuro |
+| SEO: rastreo | En `josecaicedodev.github.io/rodada/` el `robots.txt` del build no tiene efecto (los buscadores solo leen el de la raíz del dominio); el sitemap no se ha enviado a Search Console y no hay datos de Core Web Vitals de campo | Verificar la propiedad en Search Console, enviar `sitemap.xml`; con dominio propio el `robots.txt` pasa a funcionar ([[seo-y-open-graph]]) |
 
 ## Preguntas abiertas
 - ¿Formulario propio para organizadores o seguir con issues de GitHub (enlace actual del botón «Publicar mi evento»)?

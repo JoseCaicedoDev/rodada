@@ -8,9 +8,11 @@ const base = '/rodada/'; // GitHub Pages de proyecto: https://<usuario>.github.i
 
 export default {
   name: 'Rodada',
-  title: 'Rodada · Calendario de MTB y travesías en Colombia',
+  // Título ≤ 60 caracteres y descripción ≤ 160: lo que Google muestra sin recortar.
+  // Las palabras clave ("carreras MTB", "gravel", "Colombia") van al inicio; la marca, al final.
+  title: 'Calendario de carreras MTB y gravel en Colombia | Rodada',
   description:
-    'Carreras de MTB, gravel y travesías de todo Colombia en un solo calendario verificado. Fechas, lugares, organizadores y enlace a la fuente oficial.',
+    'Carreras de MTB, gravel y travesías de todo Colombia en un calendario verificado: fecha, municipio, organizador, precio y enlace a la fuente oficial.',
   locale: 'es_CO',
   themeColor: '#0E0F0C',
   base,
