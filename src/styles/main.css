@@ -50,4 +50,15 @@
     color: var(--color-ink);
     border-color: var(--color-lime);
   }
+
+  /* Select nativo compacto de fecha (src/partials/calendario.html) */
+  .date-select[data-active="true"] {
+    border-color: var(--color-lime);
+    color: var(--color-lime);
+  }
+
+  .date-select option {
+    background-color: var(--color-panel);
+    color: var(--color-bone);
+  }
 }

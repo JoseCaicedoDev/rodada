@@ -57,3 +57,7 @@ Ver [[pipeline-de-datos]].
 
 ## [2026-11-27] ingest | Datos de eventos (automático)
 +0 nuevos · ~1 modificados · −0 retirados · total 35. Autor: Jose Caicedo. Commit c9e805e.
+
+## [2026-11-27] decision | Filtro de fecha compacto (<select> nativo)
+- Se reemplazan las filas de chips del filtro «Fecha» por un `<select>` nativo accesible (`#filter-date`) con opción inicial «Todas las fechas» y opciones cronológicas con año cuando hay varios años.
+- Conserva la combinación con los chips de «Departamento», mantiene el foco con teclado sin re-renderizar el `<select>` y evita desbordes en móvil para dar protagonismo inmediato a las tarjetas.

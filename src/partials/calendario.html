@@ -14,12 +14,23 @@
         <!-- @render filtros-departamento -->
       </div>
     </fieldset>
-    <fieldset>
-      <legend class="mb-2 text-sm text-mute">Fecha <span class="sr-only">(pulsa de nuevo para quitar el filtro)</span></legend>
-      <div id="filter-date" class="flex flex-wrap gap-2.5">
-        <!-- @render filtros-fecha -->
+    <div class="max-w-full">
+      <label for="filter-date" class="mb-2 block text-sm text-mute">Fecha</label>
+      <div class="relative w-full max-w-full sm:inline-block sm:w-auto">
+        <select
+          id="filter-date"
+          name="fecha"
+          data-filter="fecha"
+          data-active="false"
+          class="date-select min-h-11 w-full max-w-full cursor-pointer appearance-none rounded-[10px] border border-line bg-panel py-2.5 pl-4 pr-10 font-mono text-[13px] text-bone transition hover:border-lime sm:w-auto sm:min-w-[290px]"
+        >
+          <!-- @render filtros-fecha -->
+        </select>
+        <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-mute">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
       </div>
-    </fieldset>
+    </div>
   </form>
 
   <!-- @render aviso-vacio -->

@@ -1,10 +1,10 @@
 /**
  * Grupos de filtros del calendario.
  *  - DepartmentFilters: "Todos" + un chip por departamento con eventos.
- *  - DateFilters: un chip por fecha con su conteo (clic de nuevo = quitar filtro).
+ *  - DateFilters: opciones <option> cronológicas para el <select> compacto de fecha.
  */
-import { html } from '../lib/html.js';
-import { etiquetaCorta } from '../lib/fechas.js';
+import { html, raw } from '../lib/html.js';
+import { etiquetaCorta, etiquetaLarga } from '../lib/fechas.js';
 import { departamentos, fechasUnicas } from '../lib/eventos.js';
 import { FilterChip } from './FilterChip.js';
 
@@ -14,15 +14,16 @@ export const DepartmentFilters = (eventos, estado) => html`${
   )
 }`;
 
-export const DateFilters = (eventos, estado) => html`${
-  fechasUnicas(eventos).map(fecha => {
-    const n = eventos.filter(e => e.fecha === fecha).length;
-    return FilterChip({
-      grupo: 'fecha',
-      valor: fecha,
-      etiqueta: `${etiquetaCorta(fecha)} · ${n === 1 ? '1 evento' : `${n} eventos`}`,
-      activo: estado.fecha === fecha,
-      variante: 'fecha'
-    });
-  })
-}`;
+export const DateFilters = (eventos, estado) => {
+  const fechas = fechasUnicas(eventos);
+  const variosAnios = new Set(fechas.map(f => f.slice(0, 4))).size > 1;
+  return html`
+    <option value=""${!estado.fecha ? raw(' selected') : ''}>Todas las fechas</option>${
+    fechas.map(fecha => {
+      const n = eventos.filter(e => e.fecha === fecha).length;
+      const etiqueta = variosAnios ? etiquetaLarga(fecha) : etiquetaCorta(fecha);
+      return html`
+    <option value="${fecha}"${estado.fecha === fecha ? raw(' selected') : ''}>${etiqueta} · ${n === 1 ? '1 evento' : `${n} eventos`}</option>`;
+    })
+  }`;
+};

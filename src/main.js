@@ -4,7 +4,7 @@
  */
 import datos from '../data/eventos.json';
 import { render } from './lib/html.js';
-import { vigentes, filtrar } from './lib/eventos.js';
+import { vigentes, filtrar, fechasUnicas } from './lib/eventos.js';
 import { EventList } from './components/EventList.js';
 import { DepartmentFilters, DateFilters } from './components/FilterGroup.js';
 import { mountNextRide } from './components/NextRide.js';
@@ -14,9 +14,28 @@ const eventos = vigentes(datos.eventos ?? []);
 const estado = { departamento: 'Todos', fecha: null };
 const $ = sel => document.querySelector(sel);
 
-function actualizarCalendario() {
-  render($('#filter-dep'), DepartmentFilters(eventos, estado));
-  render($('#filter-date'), DateFilters(eventos, estado));
+const selectFecha = $('#filter-date');
+
+function sincronizarOpcionesFecha() {
+  if (!selectFecha) return;
+  const esperadas = ['', ...fechasUnicas(eventos)];
+  const actuales = [...selectFecha.options].map(o => o.value);
+  const iguales = esperadas.length === actuales.length && esperadas.every((v, i) => v === actuales[i]);
+  if (!iguales) {
+    render(selectFecha, DateFilters(eventos, estado));
+  }
+  selectFecha.value = estado.fecha ?? '';
+  selectFecha.dataset.active = String(Boolean(estado.fecha));
+}
+
+function actualizarCalendario({ actualizarDeps = true } = {}) {
+  if (actualizarDeps) {
+    render($('#filter-dep'), DepartmentFilters(eventos, estado));
+  }
+  if (selectFecha) {
+    selectFecha.value = estado.fecha ?? '';
+    selectFecha.dataset.active = String(Boolean(estado.fecha));
+  }
 
   const lista = filtrar(eventos, estado);
   render($('#event-list'), EventList(lista));
@@ -24,7 +43,9 @@ function actualizarCalendario() {
   $('#empty').hidden = lista.length > 0;
 }
 
-// Delegación de eventos: un solo listener para todos los chips.
+sincronizarOpcionesFecha();
+
+// Delegación de eventos para chips de departamento y cambio en el select nativo de fecha.
 const filtros = $('#filtros');
 filtros?.addEventListener('submit', ev => ev.preventDefault());
 filtros?.addEventListener('click', ev => {
@@ -33,11 +54,16 @@ filtros?.addEventListener('click', ev => {
   const { filter, value } = chip.dataset;
 
   if (filter === 'departamento') estado.departamento = value;
-  if (filter === 'fecha') estado.fecha = estado.fecha === value ? null : value;
 
-  actualizarCalendario();
+  actualizarCalendario({ actualizarDeps: true });
   // Re-render reemplaza los botones: devolvemos el foco al chip pulsado.
   filtros.querySelector(`button[data-filter="${filter}"][data-value="${CSS.escape(value)}"]`)?.focus();
+});
+
+selectFecha?.addEventListener('change', () => {
+  estado.fecha = selectFecha.value || null;
+  // No re-renderizamos el <select> para conservar el foco nativo con teclado.
+  actualizarCalendario({ actualizarDeps: false });
 });
 
 mountNextRide($('#proxima-salida'), eventos);
