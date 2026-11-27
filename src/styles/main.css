@@ -43,22 +43,25 @@
   }
 }
 
-@layer components {
-  /* Chip de filtro activo: el estado lo marca aria-pressed (src/components/FilterChip.js) */
-  .chip[aria-pressed="true"] {
-    background-color: var(--color-lime);
-    color: var(--color-ink);
-    border-color: var(--color-lime);
-  }
+/* Estados de los controles. Van FUERA de @layer a propósito: en Tailwind v4 la capa
+   `utilities` (text-bone, border-line…) gana a `components`, y el chip activo quedaba
+   con texto claro sobre lima (~1.1:1). Sin capa, estas reglas ganan a las utilidades. */
 
-  /* Select nativo compacto de fecha (src/partials/calendario.html) */
-  .date-select[data-active="true"] {
-    border-color: var(--color-lime);
-    color: var(--color-lime);
-  }
+/* Chip de filtro activo: el estado lo marca aria-pressed (src/components/FilterChip.js).
+   Tinta sobre lima ≈ 16:1. */
+.chip[aria-pressed="true"] {
+  background-color: var(--color-lime);
+  color: var(--color-ink);
+  border-color: var(--color-lime);
+}
 
-  .date-select option {
-    background-color: var(--color-panel);
-    color: var(--color-bone);
-  }
+/* Select nativo compacto de fecha (src/partials/calendario.html) */
+.date-select[data-active="true"] {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+
+.date-select option {
+  background-color: var(--color-panel);
+  color: var(--color-bone);
 }
