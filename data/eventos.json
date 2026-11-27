@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T12:56:18-05:00",
+  "generado": "2026-11-27T12:57:41-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -42,10 +42,10 @@
       "instagram": "@equipo_bendito_bicioo",
       "valor": "$45.000 COP",
       "precioCop": 45000,
-      "nota": "MTB-XCO en Pista La Herrera (5 dic en Circuito Canoas es ruta) · procedencia: captura del post del 12 nov en @equipo_bendito_bicioo.",
+      "nota": "MTB-XCO en Pista La Herrera (5 dic en Circuito Canoas es ruta) · post oficial del 12 nov; formulario del QR requiere acceso.",
       "estado": "verificada",
-      "fuente": "Perfil IG organizador (captura del post)",
-      "fuenteUrl": "https://www.instagram.com/equipo_bendito_bicioo/"
+      "fuente": "Instagram (@equipo_bendito_bicioo)",
+      "fuenteUrl": "https://www.instagram.com/equipo_bendito_bicioo/p/Dfp-ffKjxXT/"
     },
     {
       "id": "reto-bonita-ride-2026",
