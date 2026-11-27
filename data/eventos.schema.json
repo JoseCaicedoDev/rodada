@@ -56,7 +56,8 @@
           "minimum": 0,
           "maximum": 10000000
         },
-        "nota": { "type": "string", "maxLength": 200 },
+        "nota": { "description": "Resumen en este orden, separado por \" · \": recorrido (km, desnivel, días/etapas) · modalidad (MTB, Gravel, XCO, XCM…) · qué ofrece y tarifas (incluye, transporte, jersey, cupos) · avisos (cierres, vigencia por confirmar). Omite lo que la fuente no diga.",
+          "type": "string", "maxLength": 200 },
         "estado": {
           "description": "verificada: se publica. aplazada: se publica con aviso. cancelada: no se publica.",
           "type": "string",

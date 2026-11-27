@@ -66,3 +66,9 @@ Ver [[pipeline-de-datos]].
 - La cuadrícula de tarjetas se reemplaza por una lista en filas (`EventCard` + `#event-list`). Motivo: con notas largas y fuentes como «Instagram (@cuenta)», el pie horizontal comprimía el precio a ~60 px, el enlace se salía de la tarjeta y las alturas no coincidían.
 - Fila: fecha | nombre, lugar y organizador | valor + nota (2 líneas en escritorio con texto completo en `title`; completa en móvil) | sello + enlace. Se descartaron «pie apilado» y «ficha con subgrid».
 - Detalle en [[sistema-visual-altimetria]].
+
+## [2026-11-27] decision | Orden fijo para `nota`
+- La nota se lee como resumen: recorrido (km, desnivel, días/etapas) · modalidad · qué ofrece y tarifas · avisos (cierres, vigencias por confirmar). Antes los avisos iban primero y la distancia al final.
+- 30 notas reordenadas en `data/eventos.json` y en `data/biker-overrides.json` (para que la sincronización no las revierta). Solo se reordenó lo que ya decía cada nota; la modalidad se agregó solo cuando sale del nombre del evento.
+- Contrato: descripción de `nota` en `data/eventos.schema.json`, [[modelo-de-datos]] y [[pipeline-de-datos]].
+- UI: el enlace a la fuente ahora parte en dos líneas en vez de desbordar la columna (p. ej. «Aventureros Colombia»).

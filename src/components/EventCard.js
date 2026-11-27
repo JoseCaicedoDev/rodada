@@ -29,8 +29,8 @@ function EnlaceFuente(e) {
     return html`<span class="text-sm text-mute">Fuente: ${e.fuente}</span>`;
   }
   return html`<a href="${e.fuenteUrl}" target="_blank" rel="noopener noreferrer"
-      class="inline-flex min-h-11 max-w-full items-center gap-1.5 font-bold text-lime hover:text-lime-soft"
-      aria-label="Ver ${e.nombre} en ${e.fuente} (abre en una pestaña nueva)"><span class="truncate">${fuenteCorta(e.fuente)}</span>${IconExternal}</a>`;
+      class="inline-flex min-h-11 max-w-full items-center gap-1.5 font-bold text-lime hover:text-lime-soft lg:text-right"
+      aria-label="Ver ${e.nombre} en ${e.fuente} (abre en una pestaña nueva)"><span class="min-w-0 [overflow-wrap:anywhere]">${fuenteCorta(e.fuente)}</span>${IconExternal}</a>`;
 }
 
 function Fecha(iso) {

@@ -33,7 +33,7 @@ El script `scripts/sincronizar-biker.mjs` (`npm run sincronizar -- --entrada <ru
 
 - Conserva los `id` existentes (`clave_unica`).
 - Valida `departamento` contra el enum de `data/eventos.schema.json` (32 departamentos + `Bogotá D.C.`). Resuelve salidas documentadas (p. ej. `travesia-bogota-covenas-2027` → `Bogotá D.C.`) y reporta explícitamente cualquier evento omitido por falta de departamento confirmado (p. ej. `transcordilleras-4-etapas-2027`).
-- Mantiene moneda original (USD con `precioCop: null`), separa abonos/reservas en `nota` y marca `Gratis` (`precioCop: 0`) solo cuando es explícito.
+- Mantiene moneda original (USD con `precioCop: null`), separa abonos/reservas en `nota` (orden de la nota: recorrido · modalidad · oferta y tarifas · avisos; ver [[modelo-de-datos]]) y marca `Gratis` (`precioCop: 0`) solo cuando es explícito.
 - Deriva `fuente` y `fuenteUrl` exactos y normaliza `instagram` a `@usuario`.
 - No requiere tokens adicionales ni leer archivos internos de SQLite; se valida localmente con `npm run validar`, `npm run lint:wiki` y `npm run build` antes de hacer `git push` a `origin/main`.
 

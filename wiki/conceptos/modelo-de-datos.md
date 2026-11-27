@@ -30,7 +30,7 @@ actualizado: "2026-11-27"
 | `instagram` | string | no | `@usuario` o `""` |
 | `valor` | string | no | Texto a mostrar; si falta se deriva de `precioCop` |
 | `precioCop` | entero \| `null` | no | `null` desconocido, `0` gratis |
-| `nota` | string | no | Cupos, extras, condiciones (≤ 200) |
+| `nota` | string | no | ≤ 200. Orden fijo, separado por ` · `: recorrido (km, desnivel, días/etapas) · modalidad · qué ofrece y tarifas · avisos (cierres, vigencias por confirmar). Ej.: `130 km (2 días) · MTB · Sin transporte $380.000 / con transporte desde Bogotá $530.000 · Tarifa 2026, vigencia por confirmar.` |
 | `estado` | enum | sí | `verificada` · `aplazada` (se muestra con aviso) · `cancelada` (no se muestra) |
 | `fuente` | string | sí | Plataforma o canal (Travesía Deportiva, Konvoka, …) |
 | `fuenteUrl` | `https://…` \| `null` | no | Enlace exacto; sin él la tarjeta muestra solo el nombre de la fuente |
