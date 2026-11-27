@@ -12,7 +12,7 @@ Un **centralizador** de carreras de MTB, gravel y travesías en Colombia: reúne
 - **Publicación automática**: el publicador sincroniza `data/eventos.json` desde el inventario verificado de la agencia Biker (`scripts/sincronizar-biker.mjs` + `data/biker-overrides.json`) y GitHub Actions valida y publica sin intervención ([[pipeline-de-datos]]).
 - Landing «Altimetría» implementada (ver [[prototipos-landing]], [[sistema-visual-altimetria]]).
 - Stack y estructura en [[arquitectura-frontend]]; SEO en [[seo-y-open-graph]]; accesibilidad en [[accesibilidad]].
-- **35 eventos publicados** (de 36 en el inventario Biker), temporada 29 nov 2026 – 11 ago 2027, en **11 departamentos** (Antioquia, Bogotá D.C., Boyacá, Caldas, Cundinamarca, Huila, La Guajira, Meta, Risaralda, Santander y Valle del Cauca). Todos cuentan con `fuenteUrl` verificable; 24 muestran tarifa registrada (2 gratis explícitos, 3 en USD, 19 en COP) y 11 figuran como «Valor no publicado».
+- **35 eventos publicados** (de 36 en el inventario Biker), temporada 29 nov 2026 – 11 ago 2027, en **11 departamentos** (Antioquia, Bogotá D.C., Boyacá, Caldas, Cundinamarca, Huila, La Guajira, Meta, Risaralda, Santander y Valle del Cauca). Todos cuentan con `fuenteUrl` verificable; 25 muestran tarifa registrada (2 gratis explícitos, 3 en USD, 20 en COP) y 10 figuran como «Valor no publicado».
 - Despliegue activo en GitHub Pages ([[despliegue-github-pages]]).
 
 ## Decisiones vigentes
@@ -27,7 +27,7 @@ Un **centralizador** de carreras de MTB, gravel y travesías en Colombia: reúne
 |---|---|---|
 | Sede por anunciar (fuera del esquema) | `transcordilleras-4-etapas-2027` figura con departamento «Colombia» y sede «Por anunciar (Cordillera Central)»; omitido explícitamente de `data/eventos.json` | Incluirlo en cuanto Transcordilleras anuncie municipio/departamento de salida |
 | Vigencia de tarifas | Lago de Tota (tarifa 2026 para salida dic 2026 / 2027), Colombia Magic MTB (precios en COP con fecha 2026; publicados solo en USD), Tour del Cóndor (fase 1 no legible en segunda consulta) y Transcordilleras 3 Etapas (boletería con fecha ago 2026; publicado como «Valor no publicado») | Reconfirmar con organizadores y actualizar `biker_competencias` y `data/biker-overrides.json` |
-| Tarifas pendientes | 11 de los 35 eventos publicados siguen sin valor publicado (muro de inicio de sesión, formularios cerrados o tarifa 2027 no anunciada) | Revisar fuentes cerca de la fecha |
+| Tarifas pendientes | 10 de los 35 eventos publicados siguen sin valor publicado (muro de inicio de sesión, formularios cerrados o tarifa 2027 no anunciada) | Revisar fuentes cerca de la fecha |
 | Ubicación | «Guavio» es provincia, no municipio (Gravel en el Guavio 2026); Travesía Boyacá y sus Campos 2027 tiene municipio «Por anunciar» | Confirmar municipio de salida |
 | Historial inicial | Fila 8 de [[tabla-eventos-2026-11-27]] («Pedaleando por un Sueño 2027», Mosquera, $190.000 COP, Konvoka) y el usuario `@equipo_bendito_bicioo` ya quedaron completados y verificados | Resuelto |
 | Disciplina | El esquema actual no incluye campo `disciplina` separado (MTB / gravel / travesía) | Evaluar si se agrega a futuro |

@@ -12,9 +12,12 @@
       "nota": "Tarifa en boletería corresponde a fecha anterior (ago 2026); vigente dic 2026 sin confirmar · 258 km (+6.900 m), 3 etapas, Gravel o MTB."
     },
     "carrera-bendita-navidad-2026": {
-      "valor": "Valor no publicado",
-      "precioCop": null,
-      "nota": ""
+      "fecha": "2026-12-06",
+      "valor": "$45.000 COP",
+      "precioCop": 45000,
+      "nota": "MTB-XCO en Pista La Herrera (5 dic en Circuito Canoas es ruta) · procedencia: captura del post del 12 nov en @equipo_bendito_bicioo.",
+      "fuente": "Perfil IG organizador (captura del post)",
+      "fuenteUrl": "https://www.instagram.com/equipo_bendito_bicioo/"
     },
     "reto-bonita-ride-2026": {
       "valor": "Gratis",

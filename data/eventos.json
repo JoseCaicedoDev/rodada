@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T12:46:20-05:00",
+  "generado": "2026-11-27T12:56:18-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -18,21 +18,6 @@
       "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/travesia-san-francisco-mtb-trilogy-race-san-francisco-2026"
     },
     {
-      "id": "carrera-bendita-navidad-2026",
-      "fecha": "2026-12-05",
-      "nombre": "Carrera Bendita Navidad 2026",
-      "municipio": "Mosquera",
-      "departamento": "Cundinamarca",
-      "organizador": "Equipo Bendito Bicioo",
-      "instagram": "@equipo_bendito_bicioo",
-      "valor": "Valor no publicado",
-      "precioCop": null,
-      "nota": "",
-      "estado": "verificada",
-      "fuente": "Travesía Deportiva",
-      "fuenteUrl": "https://travesiadeportiva.com/calendario/carrera-bendita-navidad/"
-    },
-    {
       "id": "transcordilleras-3-etapas-2026",
       "fecha": "2026-12-05",
       "nombre": "Transcordilleras 3 Etapas 2026",
@@ -46,6 +31,21 @@
       "estado": "verificada",
       "fuente": "Konvoka",
       "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/transcordilleras-3-etapas-jardin-2026"
+    },
+    {
+      "id": "carrera-bendita-navidad-2026",
+      "fecha": "2026-12-06",
+      "nombre": "Carrera Bendita Navidad 2026",
+      "municipio": "Mosquera",
+      "departamento": "Cundinamarca",
+      "organizador": "Equipo Bendito Bicioo",
+      "instagram": "@equipo_bendito_bicioo",
+      "valor": "$45.000 COP",
+      "precioCop": 45000,
+      "nota": "MTB-XCO en Pista La Herrera (5 dic en Circuito Canoas es ruta) · procedencia: captura del post del 12 nov en @equipo_bendito_bicioo.",
+      "estado": "verificada",
+      "fuente": "Perfil IG organizador (captura del post)",
+      "fuenteUrl": "https://www.instagram.com/equipo_bendito_bicioo/"
     },
     {
       "id": "reto-bonita-ride-2026",
