@@ -1,0 +1,53 @@
+/* Tailwind CSS v4 + tokens del sistema visual "Altimetría".
+   Documentación: wiki/conceptos/sistema-visual-altimetria.md */
+@import "tailwindcss";
+
+/* Tailwind detecta clases en todo el proyecto; la wiki y las fuentes no son código. */
+@source not "../../wiki";
+@source not "../../raw";
+
+@theme {
+  --color-ink: #0E0F0C;     /* fondo */
+  --color-panel: #14160F;   /* tarjetas */
+  --color-panel2: #16180F;  /* tarjeta destacada */
+  --color-ridge: #1C1F14;   /* relleno del perfil */
+  --color-line: #3A3C34;    /* bordes */
+  --color-line2: #2A2C24;   /* divisores internos */
+  --color-bone: #F2F2EC;    /* texto principal */
+  --color-fog: #B9BBB0;     /* texto secundario */
+  --color-mute: #9A9C92;    /* texto terciario (6.6:1 sobre ink) */
+  --color-lime: #C8FF3A;    /* acento */
+  --color-lime-soft: #E6FFA6;
+
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Chip de filtro activo: el estado lo marca aria-pressed (src/components/FilterChip.js) */
+  .chip[aria-pressed="true"] {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+    border-color: var(--color-lime);
+  }
+}

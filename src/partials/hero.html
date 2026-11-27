@@ -1,0 +1,24 @@
+<!-- Hero: titular + tarjeta "Próxima salida" (la actualiza src/components/NextRide.js) -->
+<section aria-labelledby="hero-titulo" class="flex flex-wrap items-end gap-12 pb-10 pt-12 sm:pt-[72px]">
+  <div class="min-w-0 flex-[999_1_560px]">
+    <p class="mb-5 font-mono text-[13px] tracking-[0.14em] text-lime">TEMPORADA DIC 2026 — ENE 2027 · COLOMBIA</p>
+    <h1 id="hero-titulo" class="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-[104px]">
+      Todas las rodadas.<br>Una sola ruta.
+    </h1>
+    <p class="mt-7 max-w-xl text-lg leading-relaxed text-fog sm:text-xl">
+      Carreras de MTB, gravel y travesías de todo el país en un solo calendario verificado. Encuentra tu próxima salida, mira quién la organiza y ve directo a la fuente oficial.
+    </p>
+  </div>
+
+  <aside id="proxima-salida" aria-labelledby="proxima-titulo" class="w-full max-w-[400px] flex-[1_1_320px] rounded-[20px] border border-line bg-panel2 p-7">
+    <h2 id="proxima-titulo" class="font-mono text-xs tracking-[0.14em] text-mute">PRÓXIMA SALIDA</h2>
+    <p class="mt-3 flex items-baseline gap-3">
+      <span data-next="dias" class="text-8xl font-bold leading-none text-lime">–</span>
+      <span data-next="etiqueta-dias" class="text-xl text-fog">días para rodar</span>
+    </p>
+    <p data-next="nombre" class="mb-1 mt-4 text-[22px] font-bold">{{ proxima.nombre }}</p>
+    <p data-next="detalle" class="text-[15px] text-fog">
+      <time data-next="fecha" datetime="{{ proxima.fecha }}">{{ proxima.etiqueta }}</time> · <span data-next="lugar">{{ proxima.lugar }}</span>
+    </p>
+  </aside>
+</section>

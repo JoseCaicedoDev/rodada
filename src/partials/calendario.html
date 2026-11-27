@@ -1,0 +1,32 @@
+<!-- Calendario: filtros + lista. Prerenderizado en el build; src/main.js lo actualiza al filtrar. -->
+<section id="calendario" aria-labelledby="calendario-titulo" class="scroll-mt-6 pb-28">
+  <div class="mb-7 flex flex-wrap items-end justify-between gap-6">
+    <h2 id="calendario-titulo" class="text-5xl font-bold tracking-tight">Calendario</h2>
+    <p class="text-[15px] text-mute" role="status" aria-live="polite">
+      Mostrando <span id="count">{{ stats.total }}</span> de <span id="total">{{ stats.total }}</span> eventos
+    </p>
+  </div>
+
+  <form id="filtros" class="mb-9 space-y-3.5" aria-label="Filtros del calendario">
+    <fieldset>
+      <legend class="mb-2 text-sm text-mute">Departamento</legend>
+      <div id="filter-dep" class="flex flex-wrap gap-2.5">
+        <!-- @render filtros-departamento -->
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="mb-2 text-sm text-mute">Fecha <span class="sr-only">(pulsa de nuevo para quitar el filtro)</span></legend>
+      <div id="filter-date" class="flex flex-wrap gap-2.5">
+        <!-- @render filtros-fecha -->
+      </div>
+    </fieldset>
+  </form>
+
+  <p id="empty" hidden class="rounded-2xl border border-dashed border-line p-12 text-center text-fog">
+    No hay eventos con esa combinación. Prueba otro filtro.
+  </p>
+
+  <ol id="event-list" class="grid list-none gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))]">
+    <!-- @render eventos -->
+  </ol>
+</section>

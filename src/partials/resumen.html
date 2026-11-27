@@ -1,0 +1,22 @@
+<!-- Resumen de la temporada (cifras calculadas en el build desde src/data/eventos.json) -->
+<section aria-labelledby="resumen-titulo" class="mb-24 mt-12">
+  <h2 id="resumen-titulo" class="sr-only">Resumen de la temporada</h2>
+  <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+    <div class="flex flex-col-reverse bg-ink p-6">
+      <dt class="mt-1 text-mute">eventos verificados</dt>
+      <dd class="text-[44px] font-bold leading-tight">{{ stats.total }}</dd>
+    </div>
+    <div class="flex flex-col-reverse bg-ink p-6">
+      <dt class="mt-1 text-mute">departamentos</dt>
+      <dd class="text-[44px] font-bold leading-tight">{{ stats.departamentos }}</dd>
+    </div>
+    <div class="flex flex-col-reverse bg-ink p-6">
+      <dt class="mt-1 text-mute">fines de semana con salida</dt>
+      <dd class="text-[44px] font-bold leading-tight">{{ stats.findes }}</dd>
+    </div>
+    <div class="flex flex-col-reverse bg-ink p-6">
+      <dt class="mt-1 text-mute">con fuente citada</dt>
+      <dd class="text-[44px] font-bold leading-tight text-lime">100%</dd>
+    </div>
+  </dl>
+</section>

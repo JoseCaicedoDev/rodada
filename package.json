@@ -1,0 +1,23 @@
+{
+  "name": "rodada",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Centralizador de carreras MTB y travesías en Colombia",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "prebuild": "node scripts/wiki-a-json.mjs --check",
+    "preview": "vite preview",
+    "datos": "node scripts/wiki-a-json.mjs",
+    "lint:wiki": "node scripts/lint-wiki.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

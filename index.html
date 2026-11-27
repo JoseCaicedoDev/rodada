@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.siteUrl }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.siteUrl }}">
+  <meta property="og:image" content="{{ site.siteUrl }}{{ site.ogImage }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.ogImageAlt }}">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.title }}">
+  <meta name="twitter:description" content="{{ site.description }}">
+  <meta name="twitter:image" content="{{ site.siteUrl }}{{ site.ogImage }}">
+  <meta name="twitter:image:alt" content="{{ site.ogImageAlt }}">
+
+  <!-- Iconos -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+
+  <!-- Estilos (Tailwind v4, compilado por Vite) -->
+  <link rel="stylesheet" href="/src/styles/main.css">
+
+  <!-- Datos estructurados schema.org -->
+  <!-- @render json-ld -->
+</head>
+
+<body class="bg-ink font-sans text-bone antialiased">
+  <a href="#calendario" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:font-bold focus:text-ink">Saltar al calendario</a>
+
+  <div class="relative overflow-hidden">
+    <!-- @include decor-curvas-nivel.html -->
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <!-- @include site-header.html -->
+
+      <main id="contenido">
+        <!-- @include hero.html -->
+        <!-- @include perfil-temporada.html -->
+        <!-- @include resumen.html -->
+        <!-- @include calendario.html -->
+        <!-- @include cta-organizadores.html -->
+      </main>
+
+      <!-- @include site-footer.html -->
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
