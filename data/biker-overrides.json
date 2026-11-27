@@ -187,6 +187,14 @@
       "valor": "$3.830.000 COP / USD 1.280",
       "precioCop": 3830000,
       "nota": "4 etapas MTB + 1 día de trekking · Todo incluido · Abono $500.000 COP."
+    },
+    "bbb-guatavita-2026": {
+      "organizador": "Burgers Beers & Bikes Colombia",
+      "valor": "$229.000 COP",
+      "precioCop": 229000,
+      "fuente": "BBB Colombia",
+      "fuenteUrl": "https://bbbcolombia.com/product/bbb-guatavita-2026/",
+      "nota": "52 km (+1.550 m, avanz.) / 33 km (+920 m, interm.) · MTB, gravel y e-bikes · Incluye almuerzo, hidratación, camiseta, medalla, GPX y seguro · Última fase desde 12 nov hasta agotar inscripciones."
     }
   }
 }

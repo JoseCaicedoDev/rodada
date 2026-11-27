@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T16:05:22-05:00",
+  "generado": "2026-11-27T17:57:24-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -31,6 +31,21 @@
       "estado": "verificada",
       "fuente": "Konvoka",
       "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/transcordilleras-3-etapas-jardin-2026"
+    },
+    {
+      "id": "bbb-guatavita-2026",
+      "fecha": "2026-12-06",
+      "nombre": "BBB Guatavita 2026",
+      "municipio": "Guatavita",
+      "departamento": "Cundinamarca",
+      "organizador": "Burgers Beers & Bikes Colombia",
+      "instagram": "@bbbcolombia",
+      "valor": "$229.000 COP",
+      "precioCop": 229000,
+      "nota": "52 km (+1.550 m, avanz.) / 33 km (+920 m, interm.) · MTB, gravel y e-bikes · Incluye almuerzo, hidratación, camiseta, medalla, GPX y seguro · Última fase desde 12 nov hasta agotar inscripciones.",
+      "estado": "verificada",
+      "fuente": "BBB Colombia",
+      "fuenteUrl": "https://bbbcolombia.com/product/bbb-guatavita-2026/"
     },
     {
       "id": "carrera-bendita-navidad-2026",
