@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T17:57:24-05:00",
+  "generado": "2026-11-27T18:05:29-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -31,6 +31,21 @@
       "estado": "verificada",
       "fuente": "Konvoka",
       "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/transcordilleras-3-etapas-jardin-2026"
+    },
+    {
+      "id": "abismo-downhill-christmas-2026",
+      "fecha": "2026-12-06",
+      "nombre": "Abismo Downhill Christmas 2026",
+      "municipio": "Túquerres",
+      "departamento": "Nariño",
+      "organizador": "Team Túquerres DH + Enduro",
+      "instagram": "",
+      "valor": "$60.000 – $70.000 COP",
+      "precioCop": 60000,
+      "nota": "MTB descenso (DH/Enduro), dos mangas cronometradas · $60.000 COP ordinario hasta 1 dic / $70.000 COP extraordinario hasta 5 dic 12:00 m.",
+      "estado": "verificada",
+      "fuente": "Cronometraje Instantáneo (afiche)",
+      "fuenteUrl": "https://storage.googleapis.com/cronometrajeinstantaneo-eventos/4509/afiche_1.jpeg"
     },
     {
       "id": "bbb-guatavita-2026",
