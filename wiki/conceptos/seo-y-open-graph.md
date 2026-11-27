@@ -11,7 +11,7 @@ Configuración central en `site.config.js`; el `<head>` está en `index.html`.
 - `<title>`, `meta description`, `link rel=canonical` (URL de GitHub Pages), `robots`, `theme-color`, `lang="es-CO"`.
 - **Open Graph**: `og:type`, `og:site_name`, `og:locale` (es_CO), `og:title`, `og:description`, `og:url`, `og:image` absoluta (1200×630, `public/og-image.png`) con `width`, `height`, `type` y `alt`.
 - **Twitter/X**: `summary_large_image` con título, descripción, imagen y alt.
-- **JSON-LD** (`src/lib/seo.js`): `@graph` con `WebSite` + un `SportsEvent` por evento (fecha, lugar con `PostalAddress` CO, organizador, `offers` solo si hay precio conocido, `isAccessibleForFree`). Se escapa `<` para no cerrar el `<script>`.
+- **JSON-LD** (solo eventos vigentes; `aplazada` → `EventPostponed`) (`src/lib/seo.js`): `@graph` con `WebSite` + un `SportsEvent` por evento (fecha, lugar con `PostalAddress` CO, organizador, `offers` solo si hay precio conocido, `isAccessibleForFree`). Se escapa `<` para no cerrar el `<script>`.
 - **Contenido prerenderizado**: tarjetas, filtros y cifras están en el HTML inicial (ver [[arquitectura-frontend]]).
 - `sitemap.xml` y `robots.txt` generados en el build.
 - Favicon SVG y `apple-touch-icon.png`.

@@ -1,0 +1,119 @@
+# Publicación 100 % automática de Rodada en GitHub Pages.
+#
+#  ¿Cuándo corre?
+#   - push a main ............ el agente de datos sube data/eventos.json (o cualquier cambio de código)
+#   - cron diario 00:17 COT .. retira eventos pasados y recalcula "próxima salida" aunque no haya datos nuevos
+#   - repository_dispatch .... el agente puede pedir una republicación (tipo: eventos-actualizados)
+#   - workflow_dispatch ...... botón manual en la pestaña Actions
+#
+#  Seguridad: si data/eventos.json no pasa la validación, el workflow falla ANTES de publicar
+#  y el sitio sigue con la última versión buena. GitHub avisa del fallo por correo.
+#
+#  Configuración única: Settings → Pages → Source: "GitHub Actions".
+#  Documentación: wiki/conceptos/pipeline-de-datos.md
+
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  repository_dispatch:
+    types: [eventos-actualizados]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Versión anterior de los datos
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          BASE="$ANTES"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="HEAD^"; fi
+          git show "$BASE:data/eventos.json" > /tmp/previo.json 2>/dev/null || echo '{"eventos":[]}' > /tmp/previo.json
+
+      - name: Validar datos
+        env:
+          FORZAR_DATOS: ${{ contains(github.event.head_commit.message, '[forzar-datos]') && '1' || '0' }}
+        run: node scripts/validar-datos.mjs --previo /tmp/previo.json
+
+      - name: Resumen de cambios
+        run: node scripts/resumen-cambios.mjs /tmp/previo.json data/eventos.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compilar
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Registra en la bitácora de la wiki cada cambio de datos (patrón LLM Wiki: log.md).
+  bitacora:
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Anotar en wiki/log.md
+        env:
+          ANTES: ${{ github.event.before }}
+          AUTOR: ${{ github.event.head_commit.author.name }}
+        run: |
+          BASE="$ANTES"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="HEAD^"; fi
+          if git diff --quiet "$BASE" HEAD -- data/eventos.json 2>/dev/null; then
+            echo "Los datos no cambiaron; nada que registrar."; exit 0
+          fi
+          git show "$BASE:data/eventos.json" > /tmp/previo.json 2>/dev/null || echo '{"eventos":[]}' > /tmp/previo.json
+          LINEA=$(node scripts/resumen-cambios.mjs /tmp/previo.json data/eventos.json --linea)
+          FECHA=$(TZ=America/Bogota date +%F)
+          printf '\n## [%s] ingest | Datos de eventos (automático)\n%s. Autor: %s. Commit %s.\n' \
+            "$FECHA" "$LINEA" "$AUTOR" "${GITHUB_SHA::7}" >> wiki/log.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wiki/log.md
+          git commit -m "wiki: registrar actualización de datos [skip ci]"
+          git pull --rebase --quiet
+          git push

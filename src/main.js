@@ -2,14 +2,15 @@
  * Punto de entrada del navegador.
  * El HTML ya llega renderizado desde el build; aquí solo se conecta la interacción.
  */
-import datos from './data/eventos.json';
+import datos from '../data/eventos.json';
 import { render } from './lib/html.js';
-import { ordenar, filtrar } from './lib/eventos.js';
+import { vigentes, filtrar } from './lib/eventos.js';
 import { EventList } from './components/EventList.js';
 import { DepartmentFilters, DateFilters } from './components/FilterGroup.js';
 import { mountNextRide } from './components/NextRide.js';
 
-const eventos = ordenar(datos);
+// Se filtran también aquí: si el sitio lleva días sin recompilar, los eventos pasados no se muestran.
+const eventos = vigentes(datos.eventos ?? []);
 const estado = { departamento: 'Todos', fecha: null };
 const $ = sel => document.querySelector(sel);
 

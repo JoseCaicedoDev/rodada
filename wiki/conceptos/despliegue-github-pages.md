@@ -7,7 +7,7 @@ actualizado: "2026-11-27"
 
 - Repositorio: https://github.com/JoseCaicedoDev/rodada (rama `main`).
 - URL pública: https://josecaicedodev.github.io/rodada/
-- Workflow: `.github/workflows/deploy.yml` → `npm ci` → `npm run build` (incluye verificación wiki ↔ JSON) → `upload-pages-artifact` (`dist/`) → `deploy-pages`. Corre en cada push a `main` y manualmente (`workflow_dispatch`).
+- Workflow: `.github/workflows/publicar.yml` → `npm ci` → validar datos (con freno de caída masiva) → resumen → `npm run build` → `deploy-pages` → anotar en `wiki/log.md`. Corre en cada push a `main`, a diario a las 00:17 (Colombia), con `repository_dispatch` (`eventos-actualizados`) y manualmente. Detalle en [[pipeline-de-datos]].
 
 ## Configuración única
 Settings → Pages → Build and deployment → **Source: GitHub Actions**.
@@ -16,8 +16,7 @@ Settings → Pages → Build and deployment → **Source: GitHub Actions**.
 Pages de proyecto sirve en `/rodada/`, por eso `base: '/rodada/'` en `site.config.js` (Vite reescribe CSS, JS e iconos). Si se cambia el nombre del repo o se usa dominio propio, actualizar `base` y `origin` (y agregar `public/CNAME` para dominio propio).
 
 ## Flujo de trabajo
-1. Editar (código o `wiki/eventos`) → `npm run datos` si cambió un evento.
-2. `npm run build` local para confirmar.
-3. `git add . && git commit -m "…" && git push` → el sitio se actualiza en 1–2 minutos (pestaña Actions).
+- **Datos**: no requieren a nadie; el agente actualiza `data/eventos.json` y el sitio se publica solo.
+- **Código**: editar → `npm run build` local → `git pull && git add . && git commit -m "…" && git push` (el `pull` trae los commits de bitácora del bot).
 
 Relacionado: [[arquitectura-frontend]], [[seo-y-open-graph]].

@@ -18,16 +18,16 @@ Por qué: un sitio de contenido no necesita React/Vue; con prerender el HTML lle
 |---|---|---|
 | Shell | `index.html` | `<head>` con SEO/OG + `<!-- @include -->` de secciones |
 | Secciones | `src/partials/*.html` | Encabezado, hero, perfil, resumen, calendario, CTA, pie |
-| Componentes | `src/components/*.js` | Funciones puras que devuelven HTML escapado: `EventCard`, `EventList`, `FilterChip`, `FilterGroup`; `NextRide` (montaje en DOM); `icons` |
-| Lógica | `src/lib/*.js` | `html` (plantillas + escape), `fechas`, `eventos` (filtrar, resumen, próximo), `seo` (JSON-LD) |
-| Datos | `src/data/eventos.json` | Derivado de `wiki/eventos` ([[modelo-de-datos]]) |
+| Componentes | `src/components/*.js` | Funciones puras que devuelven HTML escapado: `EventCard`, `EventList`, `FilterChip`, `FilterGroup`, `SeasonProfile` (perfil SVG generado desde las fechas); `NextRide` (montaje en DOM); `icons` |
+| Lógica | `src/lib/*.js` | `html` (plantillas + escape), `fechas`, `eventos` (vigentes, filtrar, resumen, próximo, etiqueta de temporada, texto de valor), `seo` (JSON-LD) |
+| Datos | `data/eventos.json` + `eventos.schema.json` | Escritos por el agente, validados en CI ([[modelo-de-datos]], [[pipeline-de-datos]]) |
 | Interacción | `src/main.js` | Delegación de clics en filtros, re-render, foco, cuenta regresiva |
 | Config | `site.config.js` | Dominio, `base`, textos SEO |
 
 ## Sintaxis del plugin
 - `<!-- @include archivo.html -->` → inserta un parcial.
-- `{{ site.title }}`, `{{ stats.total }}`, `{{ proxima.nombre }}` → valores escapados.
-- `<!-- @render eventos | filtros-departamento | filtros-fecha | json-ld -->` → salida de componentes.
+- `{{ site.title }}`, `{{ stats.total }}`, `{{ temporada.etiqueta }}`, `{{ datos.actualizado }}`, `{{ proxima.nombre }}` → valores escapados.
+- `<!-- @render eventos | filtros-departamento | filtros-fecha | perfil | aviso-vacio | json-ld -->` → salida de componentes.
 - Un token o `@render` desconocido **rompe el build** a propósito.
 
 ## Mismo componente en build y navegador

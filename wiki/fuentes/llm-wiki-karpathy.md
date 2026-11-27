@@ -19,6 +19,6 @@ Documento de ideas que describe un patrón para bases de conocimiento mantenidas
 
 ## Cómo se aplicó en Rodada
 - `raw/fuentes/` = capa cruda; `wiki/` = capa del LLM; `CLAUDE.md` = esquema (con `AGENTS.md` apuntando a él).
-- Entidades = eventos; conceptos = diseño, arquitectura, datos, SEO, accesibilidad, despliegue.
-- Particularidad del proyecto: el frontmatter de `wiki/eventos/` alimenta la landing (ver [[modelo-de-datos]]), así la wiki y el producto no se desincronizan.
-- Scripts propios: `npm run datos` y `npm run lint:wiki` ([[arquitectura-frontend]]).
+- Conceptos = pipeline, datos, diseño, arquitectura, SEO, accesibilidad, despliegue, organizadores.
+- Particularidad del proyecto: los eventos son **datos** (`data/eventos.json`, escrito por un agente automático), no páginas; la wiki registra cada actualización en el log y guarda el conocimiento alrededor ([[pipeline-de-datos]], [[modelo-de-datos]]).
+- Scripts propios: `npm run validar` y `npm run lint:wiki` ([[arquitectura-frontend]]).

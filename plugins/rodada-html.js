@@ -2,7 +2,7 @@
  * Plugin de Vite: ensambla index.html en tiempo de compilación.
  *
  *   <!-- @include archivo.html -->  → inserta un parcial de src/partials/
- *   {{ ruta.al.valor }}             → valor (escapado) del contexto: site, stats, proxima
+ *   {{ ruta.al.valor }}             → valor (escapado) del contexto: site, stats, temporada, datos, proxima
  *   <!-- @render nombre -->         → HTML generado por un componente (ver RENDERS)
  *
  * Así el HTML que llega al navegador (y a los buscadores) ya trae el contenido,
@@ -17,18 +17,23 @@ import { fileURLToPath } from 'node:url';
 
 import site from '../site.config.js';
 import { escape } from '../src/lib/html.js';
-import { ordenar, resumen, proximo } from '../src/lib/eventos.js';
-import { etiquetaCorta } from '../src/lib/fechas.js';
+import { vigentes, resumen, proximo, etiquetaTemporada } from '../src/lib/eventos.js';
+import { etiquetaCorta, etiquetaActualizado } from '../src/lib/fechas.js';
 import { jsonLd } from '../src/lib/seo.js';
 import { EventList } from '../src/components/EventList.js';
 import { DepartmentFilters, DateFilters } from '../src/components/FilterGroup.js';
+import { SeasonProfile } from '../src/components/SeasonProfile.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PARTIALS = resolve(ROOT, 'src/partials');
-const DATA = resolve(ROOT, 'src/data/eventos.json');
+const DATA = resolve(ROOT, 'data/eventos.json');
 const ESTADO_INICIAL = { departamento: 'Todos', fecha: null };
 
-const leerEventos = () => ordenar(JSON.parse(readFileSync(DATA, 'utf8')));
+/** Lee data/eventos.json y devuelve { generado, eventos } con solo los eventos vigentes. */
+function leerDatos() {
+  const datos = JSON.parse(readFileSync(DATA, 'utf8'));
+  return { generado: datos.generado, eventos: vigentes(datos.eventos ?? []) };
+}
 
 function incluirParciales(html, profundidad = 0) {
   if (profundidad > 5) throw new Error('@include: demasiados niveles de anidación');
@@ -37,11 +42,13 @@ function incluirParciales(html, profundidad = 0) {
   );
 }
 
-function contexto(eventos) {
+function contexto({ generado, eventos }) {
   const prox = proximo(eventos, Date.now());
   return {
     site,
     stats: resumen(eventos),
+    temporada: { etiqueta: etiquetaTemporada(eventos) },
+    datos: { actualizado: etiquetaActualizado(generado), generado },
     proxima: prox
       ? { nombre: prox.nombre, fecha: prox.fecha, etiqueta: etiquetaCorta(prox.fecha), lugar: `${prox.municipio}, ${prox.departamento}` }
       : { nombre: 'Pronto anunciaremos nuevas fechas', fecha: '', etiqueta: '', lugar: '' }
@@ -52,6 +59,8 @@ const RENDERS = {
   'eventos': eventos => EventList(eventos),
   'filtros-departamento': eventos => DepartmentFilters(eventos, ESTADO_INICIAL),
   'filtros-fecha': eventos => DateFilters(eventos, ESTADO_INICIAL),
+  'perfil': eventos => SeasonProfile(eventos),
+  'aviso-vacio': eventos => `<p id="empty"${eventos.length ? ' hidden' : ''} class="rounded-2xl border border-dashed border-line p-12 text-center text-fog">No hay eventos con esa combinación. Prueba otro filtro o vuelve pronto: el calendario se actualiza a diario.</p>`,
   'json-ld': eventos => `<script type="application/ld+json">${jsonLd(eventos, site)}</script>`
 };
 
@@ -71,8 +80,9 @@ export default function rodadaHtml() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const eventos = leerEventos();
-        const ctx = contexto(eventos);
+        const datos = leerDatos();
+        const { eventos } = datos;
+        const ctx = contexto(datos);
         let salida = incluirParciales(html);
 
         salida = salida.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, ruta) => {
@@ -93,7 +103,7 @@ export default function rodadaHtml() {
     // En desarrollo: recarga completa al tocar parciales o datos.
     handleHotUpdate({ file, server }) {
       const f = file.replace(/\\/g, '/');
-      if (f.includes('/src/partials/') || f.endsWith('/src/data/eventos.json')) {
+      if (f.includes('/src/partials/') || f.endsWith('/data/eventos.json')) {
         server.ws.send({ type: 'full-reload' });
         return [];
       }

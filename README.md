@@ -23,13 +23,19 @@ npm run preview    # sirve dist/
 
 Requiere Node.js 20.19 o superior.
 
-## Agregar o editar un evento
+## Datos: 100 % automáticos
 
-Los datos viven en la wiki, no en el código:
+`data/eventos.json` es la base de datos del sitio. Lo escribe un **agente externo** (scraping + verificación) y GitHub Actions hace de backend:
 
-1. Crea o edita `wiki/eventos/<id>.md` (copia una existente; formato en `wiki/conceptos/modelo-de-datos.md`).
-2. `npm run datos` → regenera `src/data/eventos.json`.
-3. `npm run build` (falla si el JSON y la wiki no coinciden).
+```
+agente → data/eventos.json → push a main → validar → compilar → GitHub Pages → registrar en wiki/log.md
+cron diario (00:17 Colombia) → recompila: retira eventos pasados y actualiza «próxima salida»
+```
+
+- Contrato: [`data/eventos.schema.json`](data/eventos.schema.json) y [`wiki/conceptos/pipeline-de-datos.md`](wiki/conceptos/pipeline-de-datos.md).
+- Si los datos no pasan la validación, **no se publica** y el sitio conserva la última versión buena (GitHub avisa por correo).
+- Freno de seguridad: si desaparece más del 50 % de los eventos futuros, se bloquea salvo que el commit diga `[forzar-datos]`.
+- Probar en local: `npm run validar`.
 
 ## Wiki del proyecto (patrón LLM Wiki)
 
@@ -46,22 +52,24 @@ Se puede abrir la carpeta del repositorio como bóveda de **Obsidian** para nave
 ```
 index.html            Shell con <head> SEO/OG e includes de secciones
 site.config.js        Dominio, ruta base y textos de metadatos
+data/                 eventos.json (lo escribe el agente) + eventos.schema.json
 src/
-  components/         EventCard, EventList, FilterChip, FilterGroup, NextRide, icons
+  components/         EventCard, EventList, FilterChip, FilterGroup, NextRide, SeasonProfile, icons
   partials/           site-header, hero, perfil-temporada, resumen, calendario, cta-organizadores, site-footer
   lib/                html (plantillas con escape), fechas, eventos, seo
-  data/eventos.json   generado desde wiki/eventos
   styles/main.css     Tailwind v4 + tokens
   main.js             interacción (filtros, cuenta regresiva)
 plugins/rodada-html.js  includes, tokens {{ }}, prerender, JSON-LD, sitemap/robots
-scripts/              wiki-a-json.mjs, lint-wiki.mjs
+scripts/              validar-datos.mjs, resumen-cambios.mjs, lint-wiki.mjs
 public/               favicon.svg, og-image.png, apple-touch-icon.png
 raw/  wiki/           base de conocimiento
-.github/workflows/deploy.yml
+.github/workflows/publicar.yml
 ```
 
 ## GitHub Pages (una sola vez)
 
-En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Desde ahí, cada `git push` a `main` publica el sitio.
+En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Desde ahí, cada push a `main` y el cron diario publican el sitio solos.
+
+Para el agente de datos: crea un *fine-grained token* (Settings → Developer settings → Personal access tokens) con acceso solo a este repositorio y permiso **Contents: Read and write**.
 
 Si cambias el nombre del repositorio o usas un dominio propio, ajusta `base` y `origin` en `site.config.js`.

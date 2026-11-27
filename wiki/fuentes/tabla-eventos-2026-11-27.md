@@ -17,7 +17,8 @@ Captura de una tabla con columnas **Fecha, Evento, Lugar, Organizador, Valor, Es
 - Columna Enlace: nombre de la plataforma (Travesía Deportiva, Parceros, Konvoka) con un icono de enlace; **las URL no se ven** en la captura.
 
 ## Eventos extraídos
-[[carrera-bendita-navidad-2026]] · [[reto-bonita-ride-2026]] · [[travesia-mtb-gacheta-2026]] · [[gravel-en-el-guavio-2026]] · [[travesia-por-belen-mtb-2026]] · [[manizales-epic-race-2026]] · [[tour-del-condor-2027]]
+Cargados como datos iniciales en `data/eventos.json` (ver [[modelo-de-datos]]):
+Carrera Bendita Navidad 2026 · Reto Bonita Ride 2026 · Travesía MTB Gachetá 2026 · Gravel en el Guavio 2026 · Travesía por Belén MTB 2026 · Manizales Epic Race 2026 · Tour del Cóndor 2027
 
 ## Fila incompleta (no publicada)
 «Pedaleando por un…» · Mosquera, Cundinamarca · Alexandra Pulido · $190.000 COP · verificada · Konvoka. Falta nombre completo y fecha. Ver [[overview]].

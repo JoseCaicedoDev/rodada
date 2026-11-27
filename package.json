@@ -7,13 +7,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "node scripts/wiki-a-json.mjs --check",
+    "prebuild": "node scripts/validar-datos.mjs",
     "preview": "vite preview",
-    "datos": "node scripts/wiki-a-json.mjs",
+    "validar": "node scripts/validar-datos.mjs",
     "lint:wiki": "node scripts/lint-wiki.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
   },

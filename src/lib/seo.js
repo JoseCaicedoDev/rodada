@@ -10,7 +10,7 @@ function evento(e, site) {
     name: e.nombre,
     sport: 'Ciclismo',
     startDate: e.fecha,
-    eventStatus: 'https://schema.org/EventScheduled',
+    eventStatus: e.estado === 'aplazada' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'Place',

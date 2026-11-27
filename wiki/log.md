@@ -15,7 +15,7 @@ JC eligió la propuesta 1: perfil de ruta + filtros. Sistema visual en [[sistema
 
 ## [2026-11-27] ingest | Tabla de eventos (captura)
 Fuente: `raw/fuentes/2026-11-27-tabla-eventos.png` → [[tabla-eventos-2026-11-27]].
-Páginas creadas: 7 eventos en `wiki/eventos/`, [[organizadores-y-fuentes]], [[modelo-de-datos]].
+Páginas creadas: 7 páginas de evento (luego reemplazadas por `data/eventos.json`), [[organizadores-y-fuentes]], [[modelo-de-datos]].
 Vacíos: fila 8 («Pedaleando por un…», Mosquera, $190.000 COP, Konvoka) cortada; URL de las fuentes no visibles. Registrado en [[overview]].
 
 ## [2026-11-27] ingest | Metodología LLM Wiki (Karpathy)
@@ -29,3 +29,14 @@ Repositorio `JoseCaicedoDev/rodada`, workflow `.github/workflows/deploy.yml`. Ve
 
 ## [2026-11-27] build | Primera compilación
 `npm run build` OK: index.html prerenderizado (7 tarjetas, 10 filtros, JSON-LD con 8 nodos), robots.txt y sitemap.xml generados.
+
+## [2026-11-27] decision | Automatización completa de datos
+JC: «que todo sea automatizado, que no dependa de mí»; un agente externo hará scraping y verificación. Cambios:
+- Fuente de verdad pasa de `wiki/eventos/*.md` a `data/eventos.json` + `data/eventos.schema.json`. Se eliminan las páginas de evento y `scripts/wiki-a-json.mjs`.
+- Nuevo `scripts/validar-datos.mjs` (esquema, fechas reales, duplicados, freno de caída > 50 %) y `scripts/resumen-cambios.mjs`.
+- `.github/workflows/publicar.yml` reemplaza a `deploy.yml`: push + cron diario + repository_dispatch; sin aprobación humana; anota cada cambio de datos en este log.
+- El sitio se deriva por completo de los datos: perfil de temporada (`SeasonProfile`), etiqueta de temporada, fecha de actualización, ocultar pasados/cancelados.
+Ver [[pipeline-de-datos]].
+
+## [2026-11-27] decision | Ocultar llamado a organizadores
+- Se retira de la landing la sección `cta-organizadores` y los enlaces «Organizadores» / «Publicar evento» del encabezado. Publicar eventos de terceros queda para el futuro; el parcial `src/partials/cta-organizadores.html` se conserva para reactivarlo.
