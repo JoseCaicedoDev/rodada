@@ -10,7 +10,8 @@
     "prebuild": "node scripts/validar-datos.mjs",
     "preview": "vite preview",
     "validar": "node scripts/validar-datos.mjs",
-    "lint:wiki": "node scripts/lint-wiki.mjs"
+    "lint:wiki": "node scripts/lint-wiki.mjs",
+    "sincronizar": "node scripts/sincronizar-biker.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

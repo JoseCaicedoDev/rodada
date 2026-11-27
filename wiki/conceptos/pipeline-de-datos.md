@@ -5,15 +5,18 @@ actualizado: "2026-11-27"
 
 # Pipeline de datos (automático)
 
-Decisión de JC (2026-11-27): **todo automatizado, sin aprobación humana**. Un agente externo hace el scraping y la verificación; el repositorio solo valida y publica. GitHub Pages no tiene backend: **el JSON del repositorio es la base de datos y GitHub Actions hace de backend**.
+Decisión de JC (2026-11-27): **todo automatizado, sin aprobación humana**. La agencia Biker investiga y verifica los eventos en su inventario (`biker_competencias`); el Publicador Web Biker sincroniza `data/eventos.json` como único escritor y GitHub Actions valida y publica. GitHub Pages no tiene backend: **el JSON del repositorio es la base de datos y GitHub Actions hace de backend**.
 
 ## Flujo
 
 ```
-Agente externo (scraping + verificación)
-   │  escribe data/eventos.json  (API de GitHub o git push)
+Agencia Biker (biker_competencias + síntesis de tarifas)
+   │  exportación JSON vía openbot.query_data (sin leer SQLite directo)
    ▼
-push a main ──► publicar.yml
+scripts/sincronizar-biker.mjs + data/biker-overrides.json
+   │  escribe data/eventos.json completo (único escritor)
+   ▼
+git pull --rebase && git push a main ──► publicar.yml
                  1. lee la versión anterior del JSON
                  2. valida (esquema + reglas + freno de caída masiva)
                  3. resumen de cambios en la ejecución
@@ -25,22 +28,23 @@ cron diario 00:17 (Colombia) ──► mismo flujo sin datos nuevos:
 
 Si la validación falla, **no se publica** y el sitio conserva la última versión buena. GitHub envía un correo del fallo al dueño de la cuenta que hizo el push (o al último que editó el cron).
 
+## Sincronización reproducible (sin credenciales nuevas ni acceso directo a SQLite)
+El script `scripts/sincronizar-biker.mjs` (`npm run sincronizar -- --entrada <ruta.json|->`) recibe por archivo o `stdin` el JSON devuelto por `openbot.query_data` sobre `biker_competencias`, aplica los matices editoriales versionados en `data/biker-overrides.json` y escribe `data/eventos.json` completo:
+
+- Conserva los `id` existentes (`clave_unica`).
+- Valida `departamento` contra el enum de `data/eventos.schema.json` (32 departamentos + `Bogotá D.C.`). Resuelve salidas documentadas (p. ej. `travesia-bogota-covenas-2027` → `Bogotá D.C.`) y reporta explícitamente cualquier evento omitido por falta de departamento confirmado (p. ej. `transcordilleras-4-etapas-2027`).
+- Mantiene moneda original (USD con `precioCop: null`), separa abonos/reservas en `nota` y marca `Gratis` (`precioCop: 0`) solo cuando es explícito.
+- Deriva `fuente` y `fuenteUrl` exactos y normaliza `instagram` a `@usuario`.
+- No requiere tokens adicionales ni leer archivos internos de SQLite; se valida localmente con `npm run validar`, `npm run lint:wiki` y `npm run build` antes de hacer `git push` a `origin/main`.
+
 ## Contrato con el agente
 - Archivo: `data/eventos.json` → `{ "generado": "<ISO con zona>", "eventos": [ … ] }`.
 - Esquema: `data/eventos.schema.json` (campos en [[modelo-de-datos]]).
-- El agente entrega **el archivo completo** (no incrementos) en cada corrida.
+- El publicador entrega **el archivo completo** (no incrementos) en cada corrida.
 - `id` estable entre corridas para el mismo evento (si cambia, el sitio lo ve como evento nuevo + evento retirado).
-- Eventos pasados: el agente puede dejarlos o quitarlos; el sitio igual solo muestra `fecha >= hoy`. Dejarlos conserva el historial.
+- Eventos pasados: el publicador puede dejarlos o quitarlos; el sitio igual solo muestra `fecha >= hoy`. Dejarlos conserva el historial.
 - Cancelaciones: `estado: "cancelada"` (no se muestra); aplazamientos: `"aplazada"` (se muestra con aviso).
-- Opcional: `repository_dispatch` con `event_type: "eventos-actualizados"` para forzar una republicación.
-
-### Cómo escribe el agente (recomendado: API de contenidos)
-Un *token* de grano fino (fine-grained PAT) limitado al repositorio `JoseCaicedoDev/rodada` con permiso **Contents: Read and write**. El agente hace:
-
-1. `GET /repos/JoseCaicedoDev/rodada/contents/data/eventos.json` → obtiene `sha`.
-2. `PUT` al mismo endpoint con `message`, `content` (JSON en base64) y `sha`.
-
-Ese commit dispara `publicar.yml`. Con la API no hay conflictos con el commit de bitácora que hace el workflow (a diferencia de `git push`, que exigiría `git pull` antes).
+- Opcional: `repository_dispatch` con `event_type: "eventos-actualizados"` o API de contenidos de GitHub si se ejecuta desde un entorno remoto sin clone local.
 
 ## Controles automáticos (`scripts/validar-datos.mjs`)
 | Control | Efecto |

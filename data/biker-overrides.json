@@ -1,0 +1,186 @@
+{
+  "descripcion": "Ajustes editoriales y matices de tarifas/ubicación para sincronizar biker_competencias hacia data/eventos.json (fuente: wiki/sintesis/2026-11-tarifas-inscripcion.md).",
+  "eventos": {
+    "travesia-san-francisco-2026": {
+      "valor": "$180.000 COP",
+      "precioCop": 180000,
+      "nota": "25 km y 45 km."
+    },
+    "transcordilleras-3-etapas-2026": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Tarifa en boletería corresponde a fecha anterior (ago 2026); vigente dic 2026 sin confirmar · 258 km (+6.900 m), 3 etapas, Gravel o MTB."
+    },
+    "carrera-bendita-navidad-2026": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": ""
+    },
+    "reto-bonita-ride-2026": {
+      "valor": "Gratis",
+      "precioCop": 0,
+      "nota": "Inscripción previa con cupos limitados · Edición Santa Rita 25 km."
+    },
+    "travesia-lago-de-tota-2026": {
+      "valor": "$380.000 – $530.000 COP",
+      "precioCop": 380000,
+      "nota": "Sin transporte $380.000 / con transporte Bogotá $530.000 · tarifa 2026, vigencia para esta salida por confirmar · 130 km (2 días)."
+    },
+    "travesia-mtb-gacheta-2026": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": ""
+    },
+    "gravel-en-el-guavio-2026": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": ""
+    },
+    "travesia-mtb-montebello-2026": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "10 km y 40 km · cierre inscripciones: 7 dic 2026."
+    },
+    "la-granja-gravel-race-2026": {
+      "valor": "$93.000 – $123.000 COP",
+      "precioCop": 93000,
+      "nota": "$93.000 sin almuerzo / $123.000 con almuerzo (general hasta dic 12) · 65 km (+600 m), solo gravel."
+    },
+    "travesia-por-belen-mtb-2026": {
+      "valor": "Desde $90.000 COP",
+      "precioCop": 90000,
+      "nota": "Incluye jersey."
+    },
+    "manizales-epic-race-2026": {
+      "valor": "Gratis",
+      "precioCop": 0,
+      "nota": "300 cupos · jersey opcional $110.000 COP · XC Marathon."
+    },
+    "travesia-del-venado-chita-2026": {
+      "valor": "$60.000 – $90.000 COP",
+      "precioCop": 60000,
+      "nota": "$60.000 sin jersey / $90.000 con jersey · 45 km a 2.949 m s. n. m."
+    },
+    "guajira-bike-challenge-2027": {
+      "valor": "$3.760.000 – $3.840.000 COP",
+      "precioCop": 3760000,
+      "nota": "Cama y chinchorro $3.760.000 / cama $3.840.000 · 400 km (5 etapas) · cierre: 19 dic 2026."
+    },
+    "tour-del-condor-2027": {
+      "valor": "$370.000 COP (Fase 1)",
+      "precioCop": 370000,
+      "nota": "Reserva $50.000 COP · tarifa fase 1 no legible en segunda consulta, por reconfirmar · 67,6 km (+2.520 m), MTB y Gravel."
+    },
+    "titan-race-2027": {
+      "valor": "$450.000 – $600.000 COP",
+      "precioCop": 450000,
+      "nota": "Travesía 83 km $450.000 / Carrera 126,8 km (2 días) $600.000 · Desierto de la Tatacoa · cierre: 15 ene 2027."
+    },
+    "copa-nacional-mtb-xco-1-pereira-2027": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Evento oficial federado XCO · 4–7 feb 2027."
+    },
+    "xcm-maraton-caldas-2027": {
+      "valor": "$80.000 – $100.000 COP",
+      "precioCop": 80000,
+      "nota": "44 km $80.000 / 62 km $100.000 · Las Guacamayas."
+    },
+    "sabana-race-mtb-2027": {
+      "valor": "$630.000 COP",
+      "precioCop": 630000,
+      "nota": "62 km (+2.400 m) · 600 cupos, 7 categorías."
+    },
+    "transcordilleras-8-etapas-2027": {
+      "valor": "USD 750 individual / USD 690 pp pareja",
+      "precioCop": null,
+      "nota": "Autoabastecido · +815 km (+20.000 m), 8 etapas Buga–Villa de Leyva, Gravel o MTB."
+    },
+    "pedaleando-por-un-sueno-2027": {
+      "valor": "$190.000 COP",
+      "precioCop": 190000,
+      "nota": "39 km y 47 km · 8 categorías, salida 6:30 a.m."
+    },
+    "rodada-cross-lago-de-tota-2027": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Recreativa Ruta o MTB."
+    },
+    "reto-los-llanos-2027": {
+      "valor": "$6.800.000 COP",
+      "precioCop": 6800000,
+      "nota": "Reserva del 30 % · 661 km (+7.725 m), 6 días / 5 etapas."
+    },
+    "reto-andes-7c-mtb-2027": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Cierre inscripciones: 1 mar 2027."
+    },
+    "nevado-el-cocuy-mtb-2027": {
+      "valor": "$1.500.000 – $1.650.000 COP",
+      "precioCop": 1500000,
+      "nota": "$1.500.000 sin jersey / $1.650.000 con jersey (todo incluido) · 2 etapas MTB + 1 día trekking · cierre: 19 feb 2027."
+    },
+    "rural-gravel-tour-suesca-2027": {
+      "valor": "$178.000 – $238.000 COP",
+      "precioCop": 178000,
+      "nota": "$178.000 hasta 31 dic / $238.000 desde 1 ene · 90 km (+2.000 m), solo gravel."
+    },
+    "copa-nacional-mtb-xco-2-cota-2027": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Puntuable Continental Series · 16–18 abr 2027."
+    },
+    "transcordilleras-4-etapas-2027": {
+      "omitir": true,
+      "motivo": "departamento \"Colombia\" y sede \"Por anunciar (Cordillera Central)\": no existe departamento de salida confirmado para el enum del esquema."
+    },
+    "tatacoa-race-2027": {
+      "valor": "$420.000 – $890.000 COP",
+      "precioCop": 420000,
+      "nota": "Travesía 70 km $420.000–$490.000 / Carrera 160 km $790.000–$890.000 · Fase 1 hasta 15 ene 2027."
+    },
+    "raices-2027": {
+      "valor": "$1.680.000 COP",
+      "precioCop": 1680000,
+      "nota": "Abono/reserva $300.000 COP · todo incluido, 2 días MTB en Eje Cafetero."
+    },
+    "tibet-epic-2027": {
+      "valor": "Desde $750.000 COP",
+      "precioCop": 750000,
+      "nota": "Tarifa anticipada."
+    },
+    "travesia-bogota-covenas-2027": {
+      "departamento": "Bogotá D.C.",
+      "municipio": "Bogotá – Coveñas",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Salida desde Bogotá · 820 km (6 días), recreativa."
+    },
+    "santander-xtreme-xcm-2027": {
+      "valor": "$470.000 COP",
+      "precioCop": 470000,
+      "nota": "Hasta 4 cuotas · 2 etapas XCM, 250 cupos · cierre: 3 jun 2027."
+    },
+    "travesia-boyaca-y-sus-campos-2027": {
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "Municipio de salida en Boyacá por anunciar."
+    },
+    "colombia-magic-mtb-2027": {
+      "valor": "USD 929 – USD 996",
+      "precioCop": null,
+      "nota": "Hotel 3★ USD 929 / 4★ USD 996 · abono $500.000 COP · vigencia de precios en COP por confirmar · 6 días (4 etapas MTB)."
+    },
+    "la-leyenda-del-dorado-2027": {
+      "valor": "USD 1.049 – USD 1.949",
+      "precioCop": null,
+      "nota": "Fase 2 · 256 km (+6.000 m), 5 etapas."
+    },
+    "cano-cristales-mtb-2027": {
+      "valor": "$3.830.000 COP / USD 1.280",
+      "precioCop": 3830000,
+      "nota": "Abono $500.000 COP · todo incluido, 4 etapas MTB + 1 día trekking."
+    }
+  }
+}

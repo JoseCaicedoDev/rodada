@@ -43,3 +43,8 @@ Ver [[pipeline-de-datos]].
 
 ## [2026-11-27] ingest | Datos de eventos (automático)
 +7 nuevos · ~0 modificados · −0 retirados · total 7. Autor: Jose Caicedo. Commit 6449279.
+
+## [2026-11-27] decision | Sincronización reproducible desde inventario Biker
+- Se incorpora `scripts/sincronizar-biker.mjs` y `data/biker-overrides.json` para mantener un único escritor de `data/eventos.json` a partir de exportaciones JSON de `biker_competencias` (sin credenciales nuevas ni lectura directa de SQLite).
+- Se sincronizan 35 eventos verificados (conservando los 7 IDs previos, con `fuenteUrl` en todos, 24 con tarifa registrada y matices documentados); `travesia-bogota-covenas-2027` se asigna a `Bogotá D.C.` por salida documentada y `transcordilleras-4-etapas-2027` queda omitido explícitamente por no tener departamento de salida confirmado.
+- Actualizados [[overview]] y [[pipeline-de-datos]].
