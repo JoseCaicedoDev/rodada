@@ -72,3 +72,6 @@ Ver [[pipeline-de-datos]].
 - 30 notas reordenadas en `data/eventos.json` y en `data/biker-overrides.json` (para que la sincronización no las revierta). Solo se reordenó lo que ya decía cada nota; la modalidad se agregó solo cuando sale del nombre del evento.
 - Contrato: descripción de `nota` en `data/eventos.schema.json`, [[modelo-de-datos]] y [[pipeline-de-datos]].
 - UI: el enlace a la fuente ahora parte en dos líneas en vez de desbordar la columna (p. ej. «Aventureros Colombia»).
+
+## [2026-11-27] ingest | Datos de eventos (automático)
++0 nuevos · ~30 modificados · −0 retirados · total 35. Autor: Jose Caicedo. Commit 4b056d3.
