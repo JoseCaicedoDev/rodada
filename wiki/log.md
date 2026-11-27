@@ -54,3 +54,6 @@ Ver [[pipeline-de-datos]].
 
 ## [2026-11-27] ingest | Datos de eventos (automático)
 +0 nuevos · ~1 modificados · −0 retirados · total 35. Autor: Jose Caicedo. Commit 97ed636.
+
+## [2026-11-27] ingest | Datos de eventos (automático)
++0 nuevos · ~1 modificados · −0 retirados · total 35. Autor: Jose Caicedo. Commit c9e805e.
