@@ -73,6 +73,7 @@ Ver [[pipeline-de-datos]].
 - Contrato: descripción de `nota` en `data/eventos.schema.json`, [[modelo-de-datos]] y [[pipeline-de-datos]].
 - UI: el enlace a la fuente ahora parte en dos líneas en vez de desbordar la columna (p. ej. «Aventureros Colombia»).
 
+<<<<<<< HEAD
 ## [2026-11-27] decision | Auditoría y mejoras de SEO técnico
 - Diagnóstico: el sitio es SSG con contenido prerenderizado, así que Googlebot ya ve los eventos sin ejecutar JS. Los problemas eran otros.
 - Fuentes autoalojadas (`@fontsource`, solo latin/latin-ext) en lugar de la hoja de Google Fonts, que bloqueaba el render; `preload` de Space Grotesk mediante un segundo plugin de Vite (`rodadaPrecargaFuente`). CSS final ~18 KB.
@@ -81,3 +82,7 @@ Ver [[pipeline-de-datos]].
 - Título nuevo: «Calendario de carreras MTB y gravel en Colombia | Rodada»; descripción ajustada a 149 caracteres.
 - Nuevo `scripts/verificar-seo.mjs` (`npm run seo`, corre en `postbuild`): si falla, el workflow no publica.
 - Hallazgo de plataforma: en GitHub Pages de proyecto el `robots.txt` no tiene efecto; el sitemap hay que enviarlo en Search Console (pendiente, JC). Detalle en [[seo-y-open-graph]].
+=======
+## [2026-11-27] ingest | Datos de eventos (automático)
++0 nuevos · ~30 modificados · −0 retirados · total 35. Autor: Jose Caicedo. Commit 4b056d3.
+>>>>>>> f5ab906f73ab96d957ffae115f82672ca4a241a9
