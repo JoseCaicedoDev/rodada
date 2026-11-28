@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T21:40:49-05:00",
+  "generado": "2026-11-27T23:18:58-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -220,9 +220,9 @@
       "departamento": "La Guajira",
       "organizador": "Magic Bike Adventures",
       "instagram": "@magic_bike_adventures",
-      "valor": "$3.760.000 – $3.840.000 COP",
-      "precioCop": 3760000,
-      "nota": "400 km (5 etapas) · Cama y chinchorro $3.760.000 / cama $3.840.000 · Cierre: 19 dic 2026.",
+      "valor": "$3.680.000 – $3.840.000 COP",
+      "precioCop": 3680000,
+      "nota": "400 km (5 etapas) · Chinchorro $3.680.000 / cama y chinchorro $3.760.000 / cama $3.840.000 (USD 1.226–1.280; abono $800.000 COP) · Cierre: 19 dic 2026.",
       "estado": "verificada",
       "fuente": "Magic Bike",
       "fuenteUrl": "https://magicbike.com.co/guajira-bike-challenge-2/"
