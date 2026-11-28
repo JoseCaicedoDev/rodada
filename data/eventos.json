@@ -1,6 +1,6 @@
 {
   "$schema": "./eventos.schema.json",
-  "generado": "2026-11-27T18:05:29-05:00",
+  "generado": "2026-11-27T21:40:49-05:00",
   "eventos": [
     {
       "id": "travesia-san-francisco-2026",
@@ -173,14 +173,14 @@
       "nombre": "Travesía MTB Montebello 2026",
       "municipio": "Montebello",
       "departamento": "Antioquia",
-      "organizador": "Organizador no publicado",
-      "instagram": "",
-      "valor": "Valor no publicado",
-      "precioCop": null,
-      "nota": "10 km y 40 km · MTB · Cierre de inscripciones: 7 dic 2026.",
+      "organizador": "Alcaldía de Montebello · PAP Cartama · Asociación Mutual Luz Divina",
+      "instagram": "@alcaldiademontebello",
+      "valor": "$80.000 COP",
+      "precioCop": 80000,
+      "nota": "10 km y 40 km · MTB · Incluye camibuso, tula, medalla, hidratación y póliza · Inscripción hasta 8 dic 2026 (formulario Google requiere acceso).",
       "estado": "verificada",
-      "fuente": "Travesía Deportiva",
-      "fuenteUrl": "https://travesiadeportiva.com/calendario/travesia-mtb-montebello/"
+      "fuente": "Travesía Deportiva (afiche)",
+      "fuenteUrl": "https://travesiadeportiva.com/wp-content/uploads/2025/11/travesia-montebello.webp"
     },
     {
       "id": "travesia-por-belen-mtb-2026",
@@ -378,6 +378,21 @@
       "fuenteUrl": "https://travesiadeportiva.com/calendario/reto-andes-7c-mtb/"
     },
     {
+      "id": "campeonato-nacional-mtb-dhi-ibague-2027",
+      "fecha": "2027-03-19",
+      "nombre": "Campeonato Nacional MTB DHI 2027",
+      "municipio": "Ibagué",
+      "departamento": "Tolima",
+      "organizador": "Federación Colombiana de Ciclismo (Fedeciclismo)",
+      "instagram": "",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "MTB DHI, evento oficial federado · 19–21 mar 2027 · Tarifa pendiente de circular técnica.",
+      "estado": "verificada",
+      "fuente": "Fedeciclismo",
+      "fuenteUrl": "https://efbt585jris.exactdn.com/wp-content/uploads/2026/10/Calendario-Nacional-2027-2.pdf"
+    },
+    {
       "id": "nevado-el-cocuy-mtb-2027",
       "fecha": "2027-03-19",
       "nombre": "Nevado El Cocuy MTB 2027",
@@ -421,6 +436,21 @@
       "estado": "verificada",
       "fuente": "Fedeciclismo",
       "fuenteUrl": "https://www.federacioncolombianadeciclismo.com/"
+    },
+    {
+      "id": "copa-nacional-mtb-xco-3-cajica-2027",
+      "fecha": "2027-04-22",
+      "nombre": "III Válida Copa Nacional MTB XCO 2027 (Suramericano)",
+      "municipio": "Cajicá",
+      "departamento": "Cundinamarca",
+      "organizador": "Federación Colombiana de Ciclismo (Fedeciclismo)",
+      "instagram": "",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "MTB XCO (Suramericano), evento oficial federado · 22–25 abr 2027 · Tarifa pendiente de circular técnica.",
+      "estado": "verificada",
+      "fuente": "Fedeciclismo",
+      "fuenteUrl": "https://efbt585jris.exactdn.com/wp-content/uploads/2026/10/Calendario-Nacional-2027-2.pdf"
     },
     {
       "id": "raices-2027",
@@ -468,6 +498,21 @@
       "fuenteUrl": "https://www.konvoka.co/explorador/ciclismo/tibet-epic-2027-paipa"
     },
     {
+      "id": "copa-nacional-mtb-xco-4-barranquilla-2027",
+      "fecha": "2027-06-04",
+      "nombre": "IV Válida Copa Nacional MTB XCO 2027",
+      "municipio": "Barranquilla",
+      "departamento": "Atlántico",
+      "organizador": "Federación Colombiana de Ciclismo (Fedeciclismo)",
+      "instagram": "",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "MTB XCO, evento oficial federado · 4–6 jun 2027 · Tarifa pendiente de circular técnica.",
+      "estado": "verificada",
+      "fuente": "Fedeciclismo",
+      "fuenteUrl": "https://efbt585jris.exactdn.com/wp-content/uploads/2026/10/Calendario-Nacional-2027-2.pdf"
+    },
+    {
       "id": "travesia-bogota-covenas-2027",
       "fecha": "2027-06-05",
       "nombre": "Travesía Bogotá Coveñas 2027",
@@ -511,6 +556,21 @@
       "estado": "verificada",
       "fuente": "Travesía Deportiva",
       "fuenteUrl": "https://travesiadeportiva.com/calendario/travesia-boyaca-y-sus-campos/"
+    },
+    {
+      "id": "campeonato-nacional-mtb-zipaquira-2027",
+      "fecha": "2027-07-14",
+      "nombre": "Campeonato Nacional MTB 2027",
+      "municipio": "Zipaquirá",
+      "departamento": "Cundinamarca",
+      "organizador": "Federación Colombiana de Ciclismo (Fedeciclismo)",
+      "instagram": "",
+      "valor": "Valor no publicado",
+      "precioCop": null,
+      "nota": "MTB, evento oficial federado · 14–18 jul 2027 · Tarifa pendiente de circular técnica.",
+      "estado": "verificada",
+      "fuente": "Fedeciclismo",
+      "fuenteUrl": "https://efbt585jris.exactdn.com/wp-content/uploads/2026/10/Calendario-Nacional-2027-2.pdf"
     },
     {
       "id": "colombia-magic-mtb-2027",

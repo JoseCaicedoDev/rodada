@@ -25,7 +25,9 @@
       "nota": ""
     },
     "travesia-mtb-montebello-2026": {
-      "nota": "10 km y 40 km · MTB · Cierre de inscripciones: 7 dic 2026."
+      "valor": "$80.000 COP",
+      "fuente": "Travesía Deportiva (afiche)",
+      "nota": "10 km y 40 km · MTB · Incluye camibuso, tula, medalla, hidratación y póliza · Inscripción hasta 8 dic 2026 (formulario Google requiere acceso)."
     },
     "la-granja-gravel-race-2026": {
       "valor": "$93.000 – $123.000 COP",
@@ -139,6 +141,22 @@
     "abismo-downhill-christmas-2026": {
       "fuente": "Cronometraje Instantáneo (afiche)",
       "nota": "MTB descenso (DH/Enduro), dos mangas cronometradas · $60.000 COP ordinario hasta 1 dic / $70.000 COP extraordinario hasta 5 dic 12:00 m."
+    },
+    "campeonato-nacional-mtb-dhi-ibague-2027": {
+      "fuente": "Fedeciclismo",
+      "nota": "MTB DHI, evento oficial federado · 19–21 mar 2027 · Tarifa pendiente de circular técnica."
+    },
+    "copa-nacional-mtb-xco-3-cajica-2027": {
+      "fuente": "Fedeciclismo",
+      "nota": "MTB XCO (Suramericano), evento oficial federado · 22–25 abr 2027 · Tarifa pendiente de circular técnica."
+    },
+    "copa-nacional-mtb-xco-4-barranquilla-2027": {
+      "fuente": "Fedeciclismo",
+      "nota": "MTB XCO, evento oficial federado · 4–6 jun 2027 · Tarifa pendiente de circular técnica."
+    },
+    "campeonato-nacional-mtb-zipaquira-2027": {
+      "fuente": "Fedeciclismo",
+      "nota": "MTB, evento oficial federado · 14–18 jul 2027 · Tarifa pendiente de circular técnica."
     }
   }
 }
