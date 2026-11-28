@@ -3,8 +3,8 @@
  * Un solo lugar para cambiar dominio, textos de metadatos o ruta base.
  * Documentación: wiki/conceptos/seo-y-open-graph.md
  */
-const origin = 'https://josecaicedodev.github.io';
-const base = '/rodada/'; // GitHub Pages de proyecto: https://<usuario>.github.io/<repo>/
+const origin = 'https://jose.caicedo.dev';
+const base = '/rodada/'; // GitHub Pages con dominio personalizado (redirige desde josecaicedodev.github.io/rodada/)
 
 export default {
   name: 'Rodada',
