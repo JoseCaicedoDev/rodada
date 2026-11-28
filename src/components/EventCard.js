@@ -56,7 +56,7 @@ export function EventCard(e) {
         </div>
         <div class="col-start-2 grid min-w-0 gap-1 lg:col-start-auto">
           <p class="font-bold tabular-nums">${textoValor(e)}</p>
-          ${e.nota && html`<p class="text-[13px] lg:line-clamp-2 text-mute" title="${e.nota}">${e.nota}</p>`}
+          ${e.nota && html`<p class="text-[13px] leading-snug text-mute">${e.nota}</p>`}
         </div>
         <div class="col-start-2 grid min-w-0 justify-items-start gap-0.5 lg:col-start-auto lg:justify-items-end">
           ${Sello(e.estado)}

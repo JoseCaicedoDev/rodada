@@ -39,7 +39,8 @@ function evento(e, site) {
     organizer: organizador
   };
   if (e.fuenteUrl) nodo.url = e.fuenteUrl;
-  if (e.precioCop !== null && e.precioCop !== undefined) {
+  const vigenciaSinConfirmar = /\b(?:vigencia por confirmar|por reconfirmar)\b/i.test(e.nota || '');
+  if (e.precioCop !== null && e.precioCop !== undefined && !vigenciaSinConfirmar) {
     nodo.isAccessibleForFree = e.precioCop === 0;
     nodo.offers = {
       '@type': 'Offer',
