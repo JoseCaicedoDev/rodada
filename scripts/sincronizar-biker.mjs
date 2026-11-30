@@ -153,7 +153,9 @@ function main() {
     const precioCop = ov.precioCop !== undefined ? ov.precioCop : precioBase;
     const notaBase = esNoPublicado(fila.notas) ? '' : limpiar(fila.notas);
     const nota = truncar(ov.nota !== undefined ? ov.nota : notaBase, 200);
-    const estado = limpiar(ov.estado ?? fila.estado) || 'verificada';
+    const estadoCrudo = limpiar(ov.estado ?? fila.estado) || 'verificada';
+    // biker_competencias marca eventos con fecha pasada como 'finalizada'; el esquema de Rodada conserva la ficha histórica y filtra por fecha >= hoy.
+    const estado = estadoCrudo === 'finalizada' ? 'verificada' : estadoCrudo;
     const baseFuente = derivarFuente(ov.fuenteUrl !== undefined ? ov.fuenteUrl : fila.url_fuente);
     const fuente = truncar(ov.fuente ?? baseFuente.fuente, 60);
     const fuenteUrl = ov.fuenteUrl !== undefined ? ov.fuenteUrl : baseFuente.fuenteUrl;
